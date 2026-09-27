@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Natural Water Cycle</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Defensive body padding prevents vertical scrollbars in standard Rise wrappers */
+  body { margin: 0; padding: 0 0 40px 0; background-color: transparent; }
+  /* Style bleed prevention */
+  #custom-container-wcd-01,
+  #custom-container-wcd-01 * { box-sizing: border-box; }
+  /* Strict width & layout */
+  #custom-container-wcd-01 {
+    font-family: 'Urbanist', sans-serif;
+    background-color: #F4F7FA;
+    max-width: 880px;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+    border-radius: 8px;
+    padding: 32px;
+    color: #0F2347;
+    border: 1px solid #0F2347;
+    overflow: hidden;
+  }
+  .wcd-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: #CC2229; margin: 0 0 8px; }
+  .wcd-title { font-family: 'Urbanist', sans-serif; font-weight: 700; font-size: 30px; color: #1B3A6B; margin: 0 0 6px; line-height: 1.15; }
+  .wcd-subtitle { font-size: 15px; color: rgba(15,35,71,0.78); margin: 0 0 24px; line-height: 1.5; }
+
+  /* DIAL STAGE */
+  .wcd-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 520px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255,255,255,0.85), rgba(244,247,250,0.4) 70%),
+      conic-gradient(from 200deg, rgba(27,58,107,0.10), rgba(204,34,41,0.10), rgba(27,58,107,0.10));
+    border: 2px dashed rgba(15,35,71,0.30);
+  }
+  .wcd-stage-rotor {
+    position: absolute; inset: 0;
+    transition: transform 0.7s cubic-bezier(0.65, 0.05, 0.36, 1);
+    will-change: transform;
+  }
+  .wcd-marker {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform-origin: 50% 50%;
+    width: 78px; height: 78px;
+    margin-left: -39px; margin-top: -39px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid #1B3A6B;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    color: #1B3A6B;
+    font-family: 'Urbanist', sans-serif;
+    box-shadow: 0 2px 4px rgba(15,35,71,0.10);
+  }
+  .wcd-marker:hover { border-color: #CC2229; color: #CC2229; box-shadow: 0 4px 12px rgba(204,34,41,0.25); }
+  .wcd-marker:focus-visible { outline: 3px solid #CC2229; outline-offset: 3px; }
+  .wcd-marker.is-active {
+    background: #CC2229; border-color: #CC2229; color: #FFFFFF;
+    transform: scale(1.18);
+    box-shadow: 0 6px 18px rgba(204,34,41,0.35);
+  }
+  .wcd-marker.is-viewed::after {
+    content: ""; position: absolute; top: 4px; right: 4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #1B3A6B; border: 2px solid #FFFFFF;
+  }
+  .wcd-marker.is-active.is-viewed::after { background: #FFFFFF; }
+  .wcd-marker svg { width: 32px; height: 32px; }
+  .wcd-marker-label {
+    position: absolute; top: 50%; left: 50%;
+    transform-origin: 50% 50%;
+    width: 130px; text-align: center;
+    margin-left: -65px; margin-top: 56px;
+    font-size: 12px; font-weight: 600;
+    color: rgba(15,35,71,0.78);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+
+  /* DIAL CENTER (illustration + content) */
+  .wcd-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56%; height: 56%;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid rgba(15,35,71,0.20);
+    box-shadow: inset 0 2px 12px rgba(15,35,71,0.06);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .wcd-illustration {
+    width: 100%; flex: 1 1 auto;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 0;
+  }
+  .wcd-illustration svg { width: 100%; height: 100%; max-height: 180px; }
+  .wcd-stage-name {
+    font-size: 16px; font-weight: 700; color: #1B3A6B;
+    margin: 8px 0 0; text-align: center; line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  .wcd-stage-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+    color: #CC2229; margin: 2px 0 0; text-transform: uppercase;
+  }
+
+  /* CONTENT BELOW DIAL */
+  .wcd-description {
+    background: #FFFFFF;
+    border-left: 4px solid #CC2229;
+    padding: 14px 18px;
+    margin: 0 0 20px;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px; line-height: 1.6;
+    color: #0F2347;
+    min-height: 70px;
+  }
+  .wcd-description strong { color: #1B3A6B; font-weight: 700; }
+
+  /* CONTROL ROW */
+  .wcd-controls {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .wcd-btn {
+    font-family: 'Urbanist', sans-serif;
+    background: #1B3A6B; color: #FFFFFF;
+    border: none; padding: 10px 18px;
+    font-size: 14px; font-weight: 600;
+    border-radius: 4px; cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .wcd-btn:hover { background: #CC2229; }
+  .wcd-btn:focus-visible { outline: 2px solid #CC2229; outline-offset: 2px; }
+  .wcd-btn:active { transform: translateY(1px); }
+  .wcd-btn[disabled] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .wcd-btn-icon { width: 14px; height: 14px; display: inline-block; }
+  .wcd-btn-play {
+    background: #CC2229; color: #FFFFFF;
+    padding: 10px 22px;
+  }
+  .wcd-btn-play:hover { background: #1B3A6B; }
+  .wcd-btn-play[data-playing="true"]::before {
+    content: ""; display: inline-block;
+    width: 8px; height: 8px;
+    margin-right: 4px;
+    background: currentColor;
+    -webkit-mask: linear-gradient(-45deg, transparent 4px, currentColor 4px 6px, transparent 6px) 0/100% 50%,
+                  linear-gradient(45deg, transparent 4px, currentColor 4px 6px, transparent 6px) 0 100%/100% 50% no-repeat;
+            mask: linear-gradient(-45deg, transparent 4px, currentColor 4px 6px, transparent 6px) 0/100% 50%,
+                  linear-gradient(45deg, transparent 4px, currentColor 4px 6px, transparent 6px) 0 100%/100% 50% no-repeat;
+  }
+
+  /* PROGRESS DOTS */
+  .wcd-progress {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .wcd-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(15,35,71,0.18);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .wcd-dot.is-viewed { background: #1B3A6B; }
+  .wcd-dot.is-active { background: #CC2229; transform: scale(1.4); }
+  .wcd-progress-meta {
+    text-align: center; font-size: 12px; font-weight: 600;
+    color: rgba(15,35,71,0.65);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+
+  /* COMPLETION BANNER */
+  .wcd-banner {
+    display: none;
+    margin-top: 4px;
+    padding: 14px 18px;
+    background: rgba(27,58,107,0.08);
+    border: 1px solid rgba(27,58,107,0.30);
+    border-radius: 4px;
+    font-size: 15px; line-height: 1.5;
+    color: #1B3A6B;
+  }
+  .wcd-banner.is-shown { display: block; animation: wcd-fade-in 0.5s ease; }
+  .wcd-banner strong { color: #CC2229; font-weight: 700; }
+
+  @keyframes wcd-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ILLUSTRATION ANIMATIONS */
+  @keyframes wcd-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes wcd-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.15); } }
+  @keyframes wcd-rise { from { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-40px); opacity: 0; } }
+  @keyframes wcd-drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+  @keyframes wcd-fall { from { transform: translateY(-12px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(28px); opacity: 0; } }
+  @keyframes wcd-ripple { 0%,100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.25); opacity: 0.3; } }
+  @keyframes wcd-wave { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  @keyframes wcd-seep { from { transform: translateY(-10px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(40px); opacity: 0; } }
+
+  .wcd-illus-sun-rays { transform-origin: 50% 50%; animation: wcd-spin 12s linear infinite; }
+  .wcd-illus-sun-core { transform-origin: 50% 50%; animation: wcd-pulse 3s ease-in-out infinite; }
+  .wcd-illus-vapor-1 { animation: wcd-rise 3s ease-in-out infinite; }
+  .wcd-illus-vapor-2 { animation: wcd-rise 3s ease-in-out infinite 0.6s; }
+  .wcd-illus-vapor-3 { animation: wcd-rise 3s ease-in-out infinite 1.2s; }
+  .wcd-illus-cloud { animation: wcd-drift 4s ease-in-out infinite; }
+  .wcd-illus-rain-1 { animation: wcd-fall 1.2s linear infinite; }
+  .wcd-illus-rain-2 { animation: wcd-fall 1.2s linear infinite 0.3s; }
+  .wcd-illus-rain-3 { animation: wcd-fall 1.2s linear infinite 0.6s; }
+  .wcd-illus-rain-4 { animation: wcd-fall 1.2s linear infinite 0.9s; }
+  .wcd-illus-ripple-1 { transform-origin: 50% 50%; animation: wcd-ripple 2.4s ease-in-out infinite; }
+  .wcd-illus-ripple-2 { transform-origin: 50% 50%; animation: wcd-ripple 2.4s ease-in-out infinite 0.8s; }
+  .wcd-illus-wave { animation: wcd-wave 2s ease-in-out infinite; }
+  .wcd-illus-seep-1 { animation: wcd-seep 2.8s ease-in infinite; }
+  .wcd-illus-seep-2 { animation: wcd-seep 2.8s ease-in infinite 1.0s; }
+  .wcd-illus-seep-3 { animation: wcd-seep 2.8s ease-in infinite 1.6s; }
+
+  /* KEYBOARD HINT */
+  .wcd-hint {
+    text-align: center; font-size: 12px;
+    color: rgba(15,35,71,0.55);
+    margin: 8px 0 0;
+    font-style: italic;
+  }
+  .wcd-hint kbd {
+    background: rgba(15,35,71,0.08);
+    border: 1px solid rgba(15,35,71,0.18);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: inherit; font-size: 11px;
+    font-style: normal;
+  }
+
+  /* SCREEN READER ONLY */
+  .wcd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    #custom-container-wcd-01 { width: calc(100% - 24px); margin: 12px auto; padding: 24px 16px; }
+    .wcd-title { font-size: 24px; }
+    .wcd-stage { max-width: 360px; }
+    .wcd-marker { width: 60px; height: 60px; margin-left: -30px; margin-top: -30px; }
+    .wcd-marker svg { width: 24px; height: 24px; }
+    .wcd-marker-label { width: 100px; margin-left: -50px; margin-top: 44px; font-size: 10px; }
+    .wcd-center { padding: 10px; }
+    .wcd-stage-name { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="custom-container-wcd-01" role="region" aria-label="The Natural Water Cycle interactive dial">
+  <p class="wcd-eyebrow">Earth Systems &middot; Module 03</p>
+  <h2 class="wcd-title">The Natural Water Cycle</h2>
+  <p class="wcd-subtitle">Five linked stages move roughly 1.4 billion cubic kilometres of water around the planet every year. Turn the dial to walk through each one.</p>
+
+  <div class="wcd-stage" aria-label="Water cycle dial">
+    <div class="wcd-stage-rotor" id="wcd-rotor">
+      <!-- Markers are inserted by JS -->
+    </div>
+    <div class="wcd-center" aria-live="polite" aria-atomic="true">
+      <div class="wcd-illustration" id="wcd-illustration" aria-hidden="true"></div>
+      <p class="wcd-stage-num" id="wcd-stage-num">Stage 1 of 5</p>
+      <p class="wcd-stage-name" id="wcd-stage-name">Evaporation</p>
+    </div>
+  </div>
+
+  <p class="wcd-description" id="wcd-description">
+    <strong>Evaporation.</strong> Solar energy warms surface water in oceans, lakes and rivers. Molecules gain enough kinetic energy to break free as water vapour, leaving salts and sediments behind.
+  </p>
+
+  <div class="wcd-controls">
+    <button type="button" class="wcd-btn" id="wcd-prev" aria-label="Previous stage">
+      <svg class="wcd-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>
+      Prev
+    </button>
+    <button type="button" class="wcd-btn wcd-btn-play" id="wcd-play" aria-label="Play cycle through all stages">
+      <svg class="wcd-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20"/></svg>
+      Auto-play cycle
+    </button>
+    <button type="button" class="wcd-btn" id="wcd-next" aria-label="Next stage">
+      Next
+      <svg class="wcd-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="wcd-progress" id="wcd-progress" aria-label="Stages viewed"></div>
+  <p class="wcd-progress-meta" id="wcd-progress-meta">0 of 5 stages reviewed</p>
+  <p class="wcd-hint">Use the dial, the buttons, or your <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys.</p>
+
+  <div class="wcd-banner" id="wcd-banner" role="status">
+    <strong>Cycle complete.</strong> You've traced the path water takes from ocean back to ocean. Ready to move on.
+  </div>
+</div>
+
+<script>
+(function(){
+  try {
+    var STAGES = [
+      {
+        id: 'evaporation',
+        name: 'Evaporation',
+        description: '<strong>Evaporation.</strong> Solar energy warms surface water in oceans, lakes and rivers. Molecules gain enough kinetic energy to break free as water vapour, leaving salts and sediments behind.',
+        marker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
+        illustration: '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="wcd-evap-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE9B0"/><stop offset="1" stop-color="#F4F7FA"/></linearGradient></defs>' +
+          '<rect x="0" y="0" width="200" height="120" fill="url(#wcd-evap-sky)"/>' +
+          '<g class="wcd-illus-sun-rays" style="transform-origin: 100px 35px"><g stroke="#F5B82E" stroke-width="2" stroke-linecap="round">' +
+            '<line x1="100" y1="10" x2="100" y2="20"/><line x1="75" y1="14" x2="80" y2="22"/><line x1="125" y1="14" x2="120" y2="22"/>' +
+            '<line x1="60" y1="35" x2="70" y2="35"/><line x1="130" y1="35" x2="140" y2="35"/><line x1="65" y1="55" x2="73" y2="50"/><line x1="135" y1="55" x2="127" y2="50"/>' +
+          '</g></g>' +
+          '<circle class="wcd-illus-sun-core" cx="100" cy="35" r="14" fill="#F5B82E"/>' +
+          '<g class="wcd-illus-wave" fill="none" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round">' +
+            '<path d="M0 95 Q 25 88 50 95 T 100 95 T 150 95 T 200 95"/>' +
+          '</g>' +
+          '<path d="M0 95 Q 25 88 50 95 T 100 95 T 150 95 T 200 95 L 200 120 L 0 120 Z" fill="#1B3A6B" opacity="0.18"/>' +
+          '<g fill="#7DB9E8">' +
+            '<circle class="wcd-illus-vapor-1" cx="80" cy="80" r="3"/>' +
+            '<circle class="wcd-illus-vapor-2" cx="100" cy="78" r="3.5"/>' +
+            '<circle class="wcd-illus-vapor-3" cx="120" cy="80" r="3"/>' +
+          '</g>' +
+        '</svg>'
+      },
+      {
+        id: 'condensation',
+        name: 'Condensation',
+        description: '<strong>Condensation.</strong> Rising vapour cools at higher altitudes. Molecules slow down, cluster around microscopic dust or salt particles, and form the tiny droplets that make clouds visible.',
+        marker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 10a4 4 0 0 0-7.5-2.05A4 4 0 0 0 6 12a3 3 0 0 0 0 6h12a3.5 3.5 0 0 0 0-7z"/></svg>',
+        illustration: '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="200" height="120" fill="#F4F7FA"/>' +
+          '<g fill="#1B3A6B" opacity="0.08">' +
+            '<circle cx="40" cy="20" r="1"/><circle cx="160" cy="15" r="1"/><circle cx="180" cy="35" r="1"/><circle cx="20" cy="40" r="1"/>' +
+          '</g>' +
+          '<g class="wcd-illus-cloud" transform="translate(0,0)">' +
+            '<ellipse cx="100" cy="55" rx="48" ry="22" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="2"/>' +
+            '<ellipse cx="78" cy="48" rx="22" ry="18" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="2"/>' +
+            '<ellipse cx="122" cy="48" rx="22" ry="18" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="2"/>' +
+            '<ellipse cx="100" cy="42" rx="18" ry="14" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="2"/>' +
+          '</g>' +
+          '<g fill="#1B3A6B" opacity="0.20">' +
+            '<circle cx="75" cy="88" r="2"/><circle cx="90" cy="92" r="2"/><circle cx="105" cy="88" r="2"/><circle cx="120" cy="92" r="2"/><circle cx="135" cy="88" r="2"/>' +
+          '</g>' +
+          '<g fill="#1B3A6B" opacity="0.45">' +
+            '<circle class="wcd-illus-vapor-1" cx="60" cy="105" r="1.8"/>' +
+            '<circle class="wcd-illus-vapor-2" cx="100" cy="108" r="1.8"/>' +
+            '<circle class="wcd-illus-vapor-3" cx="140" cy="105" r="1.8"/>' +
+          '</g>' +
+        '</svg>'
+      },
+      {
+        id: 'precipitation',
+        name: 'Precipitation',
+        description: '<strong>Precipitation.</strong> Droplets inside clouds collide and merge. When they grow heavy enough to overcome updrafts, they fall as rain. In colder air they fall as snow, sleet, or hail.',
+        marker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a4 4 0 0 0-7.5-2.05A4 4 0 0 0 5 10a3 3 0 0 0 0 6h11a3.5 3.5 0 0 0 0-7z"/><line x1="8" y1="18" x2="8" y2="21"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="16" y1="18" x2="16" y2="21"/></svg>',
+        illustration: '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="200" height="120" fill="#F4F7FA"/>' +
+          '<g>' +
+            '<ellipse class="wcd-illus-cloud" cx="100" cy="40" rx="48" ry="20" fill="#5A6E8A"/>' +
+            '<ellipse class="wcd-illus-cloud" cx="78" cy="34" rx="22" ry="16" fill="#5A6E8A"/>' +
+            '<ellipse class="wcd-illus-cloud" cx="122" cy="34" rx="22" ry="16" fill="#5A6E8A"/>' +
+            '<ellipse class="wcd-illus-cloud" cx="100" cy="28" rx="18" ry="13" fill="#5A6E8A"/>' +
+          '</g>' +
+          '<g stroke="#1B3A6B" stroke-width="2" stroke-linecap="round" fill="none">' +
+            '<line class="wcd-illus-rain-1" x1="70" y1="65" x2="68" y2="85"/>' +
+            '<line class="wcd-illus-rain-2" x1="85" y1="65" x2="83" y2="90"/>' +
+            '<line class="wcd-illus-rain-3" x1="100" y1="65" x2="98" y2="88"/>' +
+            '<line class="wcd-illus-rain-4" x1="115" y1="65" x2="113" y2="92"/>' +
+            '<line class="wcd-illus-rain-1" x1="130" y1="65" x2="128" y2="85"/>' +
+          '</g>' +
+          '<g fill="#1B3A6B" opacity="0.12">' +
+            '<path d="M0 110 Q 25 106 50 110 T 100 110 T 150 110 T 200 110 L 200 120 L 0 120 Z"/>' +
+          '</g>' +
+        '</svg>'
+      },
+      {
+        id: 'collection',
+        name: 'Collection',
+        description: '<strong>Collection.</strong> Fallen water gathers in oceans, lakes, and rivers. This is the reservoir the cycle draws from — and the destination runoff returns to under gravity.',
+        marker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14 C 6 11 9 17 12 14 S 18 11 21 14"/><path d="M3 19 C 6 16 9 22 12 19 S 18 16 21 19"/><circle cx="17" cy="6" r="2"/></svg>',
+        illustration: '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="wcd-coll-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8F1F8"/><stop offset="1" stop-color="#F4F7FA"/></linearGradient></defs>' +
+          '<rect x="0" y="0" width="200" height="80" fill="url(#wcd-coll-sky)"/>' +
+          '<circle cx="160" cy="22" r="10" fill="#F5B82E"/>' +
+          '<g fill="#1B3A6B" opacity="0.20">' +
+            '<ellipse cx="100" cy="50" rx="58" ry="8" fill="none" stroke="#1B3A6B" stroke-width="1.5"/>' +
+          '</g>' +
+          '<g fill="#1B3A6B" opacity="0.40">' +
+            '<path d="M30 90 L 50 75 L 55 85 Z"/><path d="M150 92 L 175 75 L 170 88 Z"/><path d="M170 95 L 185 82 L 188 90 Z"/>' +
+          '</g>' +
+          '<g fill="#1B3A6B">' +
+            '<path d="M0 88 Q 25 84 50 88 T 100 88 T 150 88 T 200 88 L 200 120 L 0 120 Z" opacity="0.55"/>' +
+            '<path class="wcd-illus-wave" d="M0 92 Q 25 88 50 92 T 100 92 T 150 92 T 200 92" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/>' +
+          '</g>' +
+          '<g fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.5">' +
+            '<circle class="wcd-illus-ripple-1" cx="80" cy="105" r="4"/>' +
+            '<circle class="wcd-illus-ripple-2" cx="120" cy="105" r="4"/>' +
+          '</g>' +
+        '</svg>'
+      },
+      {
+        id: 'infiltration',
+        name: 'Infiltration',
+        description: '<strong>Infiltration.</strong> Some surface water soaks downward through soil and porous rock, recharging groundwater. Aquifers slowly release it back to streams, lakes, and oceans — closing the loop.',
+        marker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 L 4 12 L 8 12 L 8 20 L 16 20 L 16 12 L 20 12 Z"/><line x1="3" y1="20" x2="21" y2="20"/></svg>',
+        illustration: '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="200" height="40" fill="#F4F7FA"/>' +
+          '<g fill="#1B3A6B" opacity="0.35">' +
+            '<path d="M0 30 Q 25 26 50 30 T 100 30 T 150 30 T 200 30 L 200 42 L 0 42 Z"/>' +
+          '</g>' +
+          '<rect x="0" y="42" width="200" height="78" fill="#8B6F47"/>' +
+          '<g fill="#5C4A2E" opacity="0.5">' +
+            '<circle cx="20" cy="60" r="3"/><circle cx="50" cy="80" r="2.5"/><circle cx="80" cy="65" r="3"/><circle cx="130" cy="85" r="2.5"/><circle cx="170" cy="70" r="3"/><circle cx="180" cy="100" r="2"/>' +
+          '</g>' +
+          '<g fill="#7DB9E8">' +
+            '<ellipse class="wcd-illus-seep-1" cx="50" cy="50" rx="5" ry="4"/>' +
+            '<ellipse class="wcd-illus-seep-2" cx="100" cy="50" rx="5" ry="4"/>' +
+            '<ellipse class="wcd-illus-seep-3" cx="150" cy="50" rx="5" ry="4"/>' +
+          '</g>' +
+          '<path d="M0 50 Q 25 48 50 50 T 100 50 T 150 50 T 200 50" fill="none" stroke="#1B3A6B" stroke-width="1.5" opacity="0.4"/>' +
+          '<g fill="#1B3A6B" opacity="0.35">' +
+            '<ellipse cx="100" cy="115" rx="80" ry="4"/>' +
+          '</g>' +
+        '</svg>'
+      }
+    ];
+
+    var SCOPE = 'wcd';
+    var N = STAGES.length;
+    var ANGLE_PER_STAGE = 360 / N;
+
+    var root = document.getElementById('custom-container-wcd-01');
+    var rotor = document.getElementById('wcd-rotor');
+    var illEl = document.getElementById('wcd-illustration');
+    var numEl = document.getElementById('wcd-stage-num');
+    var nameEl = document.getElementById('wcd-stage-name');
+    var descEl = document.getElementById('wcd-description');
+    var progressEl = document.getElementById('wcd-progress');
+    var progressMetaEl = document.getElementById('wcd-progress-meta');
+    var bannerEl = document.getElementById('wcd-banner');
+    var prevBtn = document.getElementById('wcd-prev');
+    var nextBtn = document.getElementById('wcd-next');
+    var playBtn = document.getElementById('wcd-play');
+
+    var state = {
+      current: 0,
+      viewed: [false, false, false, false, false],
+      rotation: 0,
+      playing: false,
+      playTimer: null,
+      completed: false
+    };
+
+    /* Build markers positioned around the dial center. */
+    function buildMarkers() {
+      var radiusPct = 42; /* % from center */
+      var i, stage, angle, x, y, marker, label;
+      for (i = 0; i < N; i++) {
+        stage = STAGES[i];
+        /* Position marker at top of dial, then we ROTOR the whole thing */
+        angle = -90 + (i * ANGLE_PER_STAGE);
+        var rad = angle * Math.PI / 180;
+        x = 50 + radiusPct * Math.cos(rad);
+        y = 50 + radiusPct * Math.sin(rad);
+        marker = document.createElement('button');
+        marker.type = 'button';
+        marker.className = 'wcd-marker';
+        marker.setAttribute('data-stage-index', String(i));
+        marker.setAttribute('aria-label', 'Go to stage ' + (i + 1) + ': ' + stage.name);
+        marker.setAttribute('aria-pressed', 'false');
+        marker.innerHTML = stage.marker;
+        marker.style.left = x + '%';
+        marker.style.top = y + '%';
+        rotor.appendChild(marker);
+
+        label = document.createElement('span');
+        label.className = 'wcd-marker-label';
+        label.textContent = stage.name;
+        label.style.left = x + '%';
+        label.style.top = y + '%';
+        rotor.appendChild(label);
+      }
+    }
+
+    /* The rotor holds the markers. To bring stage i to the TOP, we rotate
+       the rotor so that marker i (currently at angle -90 + i*72) sits at -90.
+       So rotation = -(-90 + i*72) - (-90) = -(i*72) ... wait, let's be careful.
+
+       Initially marker i is at angle -90 + i*72 from the dial center (CSS).
+       To put marker i at the top (-90), we need to rotate the rotor by -(i*72).
+       Rotation is clockwise; negative rotation is counter-clockwise.
+       Counter-clockwise by i*72 moves marker i clockwise relative to dial, putting it higher.
+
+       Actually let me think again. With CSS rotate(-72deg), the rotor turns counter-clockwise by 72deg.
+       That moves all markers counter-clockwise. So marker at angle A in the rotor ends up at A - 72deg on the dial.
+       We want marker i to end up at -90. Marker i starts at (-90 + i*72) in the rotor.
+       After rotation R (counter-clockwise positive), marker i ends up at (-90 + i*72 - R).
+       We want this to equal -90. So R = i*72.
+    */
+    function rotationForIndex(i) {
+      return i * ANGLE_PER_STAGE;
+    }
+
+    function updateVisuals() {
+      state.rotation = rotationForIndex(state.current);
+      rotor.style.transform = 'rotate(' + (-state.rotation) + 'deg)';
+      /* Counter-rotate marker icons so they stay upright while the rotor spins */
+      var markers = rotor.querySelectorAll('.wcd-marker');
+      var labels = rotor.querySelectorAll('.wcd-marker-label');
+      var i, m, l;
+      for (i = 0; i < markers.length; i++) {
+        m = markers[i];
+        m.style.transform = 'rotate(' + state.rotation + 'deg) scale(' + (i === state.current ? 1.18 : 1) + ')';
+        m.classList.toggle('is-active', i === state.current);
+        m.classList.toggle('is-viewed', state.viewed[i]);
+        m.setAttribute('aria-pressed', i === state.current ? 'true' : 'false');
+        m.setAttribute('tabindex', i === state.current ? '0' : '-1');
+      }
+      for (i = 0; i < labels.length; i++) {
+        l = labels[i];
+        l.style.transform = 'rotate(' + state.rotation + 'deg)';
+        l.style.color = (i === state.current) ? '#CC2229' : 'rgba(15,35,71,0.78)';
+        l.style.fontWeight = (i === state.current) ? '700' : '600';
+      }
+
+      var s = STAGES[state.current];
+      illEl.innerHTML = s.illustration;
+      numEl.textContent = 'Stage ' + (state.current + 1) + ' of ' + N;
+      nameEl.textContent = s.name;
+      descEl.innerHTML = s.description;
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var dots = progressEl.querySelectorAll('.wcd-dot');
+      if (!dots.length) {
+        var i;
+        for (i = 0; i < N; i++) {
+          var dot = document.createElement('span');
+          dot.className = 'wcd-dot';
+          dot.setAttribute('role', 'presentation');
+          progressEl.appendChild(dot);
+        }
+        dots = progressEl.querySelectorAll('.wcd-dot');
+      }
+      var viewedCount = 0;
+      var i;
+      for (i = 0; i < N; i++) {
+        var d = dots[i];
+        d.classList.toggle('is-viewed', state.viewed[i]);
+        d.classList.toggle('is-active', i === state.current);
+        if (state.viewed[i]) viewedCount++;
+      }
+      progressMetaEl.textContent = viewedCount + ' of ' + N + ' stages reviewed';
+    }
+
+    function markViewed(i) {
+      if (!state.viewed[i]) {
+        state.viewed[i] = true;
+        updateProgress();
+        checkCompletion();
+      }
+    }
+
+    function checkCompletion() {
+      var i, allViewed = true;
+      for (i = 0; i < N; i++) {
+        if (!state.viewed[i]) { allViewed = false; break; }
+      }
+      if (allViewed && !state.completed) {
+        state.completed = true;
+        bannerEl.classList.add('is-shown');
+        playBtn.disabled = true;
+        try { window.wcdReportCompletion(); } catch (e) { /* postMessage failed silently */ }
+      }
+    }
+
+    function goTo(i) {
+      if (i < 0) i = N - 1;
+      if (i >= N) i = 0;
+      state.current = i;
+      markViewed(i);
+      updateVisuals();
+    }
+
+    function next() { goTo(state.current + 1); }
+    function prev() { goTo(state.current - 1); }
+
+    /* AUTOPLAY */
+    function startAuto() {
+      if (state.completed) return;
+      state.playing = true;
+      playBtn.setAttribute('data-playing', 'true');
+      playBtn.firstElementChild.innerHTML = '<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>';
+      /* Walk all stages from current forward */
+      var stepsRemaining = N;
+      function tick() {
+        if (!state.playing) return;
+        if (stepsRemaining <= 0) {
+          stopAuto();
+          return;
+        }
+        next();
+        stepsRemaining--;
+        state.playTimer = setTimeout(tick, 2200);
+      }
+      tick();
+    }
+    function stopAuto() {
+      state.playing = false;
+      playBtn.removeAttribute('data-playing');
+      playBtn.firstElementChild.innerHTML = '<polygon points="6 4 20 12 6 20" fill="currentColor"/>';
+      if (state.playTimer) { clearTimeout(state.playTimer); state.playTimer = null; }
+    }
+
+    /* EVENT DELEGATION */
+    root.addEventListener('click', function(e) {
+      var target = e.target;
+      /* Find marker ancestor */
+      while (target && target !== root) {
+        if (target.classList && target.classList.contains('wcd-marker')) {
+          var idx = parseInt(target.getAttribute('data-stage-index'), 10);
+          if (!isNaN(idx)) {
+            stopAuto();
+            goTo(idx);
+          }
+          return;
+        }
+        if (target === prevBtn) { stopAuto(); prev(); return; }
+        if (target === nextBtn) { stopAuto(); next(); return; }
+        if (target === playBtn) {
+          if (state.playing) stopAuto(); else startAuto();
+          return;
+        }
+        target = target.parentNode;
+      }
+    });
+
+    /* KEYBOARD NAV */
+    root.addEventListener('keydown', function(e) {
+      var key = e.key || e.keyCode;
+      if (key === 'ArrowRight' || key === 39) { e.preventDefault(); stopAuto(); next(); }
+      else if (key === 'ArrowLeft' || key === 37) { e.preventDefault(); stopAuto(); prev(); }
+      else if (key === ' ' || key === 32 || key === 'Enter' || key === 13) {
+        /* Only intercept when an interactive child is focused */
+        var active = document.activeElement;
+        if (active && active.classList && active.classList.contains('wcd-marker')) {
+          e.preventDefault();
+          var idx = parseInt(active.getAttribute('data-stage-index'), 10);
+          if (!isNaN(idx)) { stopAuto(); goTo(idx); }
+        }
+      }
+    });
+
+    /* COMPLETION postMessage (must be on window for Rise) */
+    window.wcdReportCompletion = function() {
+      try {
+        window.parent.postMessage({ type: 'complete' }, '*');
+        if (window.console && console.log) console.log('[wcd] completion posted');
+      } catch (err) {
+        if (window.console && console.error) console.error('[wcd] postMessage failed', err);
+      }
+    };
+
+    /* INIT */
+    buildMarkers();
+    /* Mark stage 0 viewed immediately so progress feels alive on entry */
+    markViewed(0);
+    updateVisuals();
+  } catch (err) {
+    if (window.console && console.error) console.error('[wcd] init failed', err);
+  }
+})();
+</script>
+</body>
+</html>
