@@ -14,7 +14,7 @@
 
 body {
   margin: 0;
-  padding: 0 0 40px 0;
+  padding: 16px 0;
   background-color: transparent;
 }
 
@@ -33,64 +33,82 @@ body {
   font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--surface);
   color: var(--ink);
-  max-width: 800px;
-  width: calc(100% - 32px);
-  margin: 24px auto;
-  border-radius: 10px;
+  max-width: min(94vw, 1200px);
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 12px;
   border: 1px solid var(--line);
-  padding: 0 0 4px 0;
+  padding: 0;
   overflow: hidden;
   line-height: 1.55;
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  #custom-container-gap { max-width: min(96vw, 1024px); }
 }
 
 @media (max-width: 768px) {
-  #custom-container-gap { width: calc(100% - 24px); margin: 12px auto; font-size: 14.5px; }
-  #custom-container-gap .pad { padding: 20px 16px 4px 16px; }
+  #custom-container-gap { 
+    max-width: calc(100% - 16px);
+    min-height: auto;
+    margin: 8px auto;
+    font-size: 14.5px;
+  }
+  #custom-container-gap .header-wrap { padding: 16px 20px 12px 20px; }
+  #custom-container-gap .tabbar { padding: 12px 20px 0 20px; }
+  #custom-container-gap .panel { padding: 20px 20px 8px 20px; }
+  #custom-container-gap .footnav { padding: 14px 20px 16px 20px; }
 }
 
-/* ── Header ───────────────────────────────────────────────────── */
-#custom-container-gap .pad { padding: 28px 32px 4px 32px; }
+/* ── Header (compact) ────────────────────────────────────────── */
+#custom-container-gap .header-wrap {
+  padding: 20px 32px 14px 32px;
+  border-bottom: 1px solid var(--line);
+}
 
 #custom-container-gap .eyebrow {
-  margin: 0 0 8px 0;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  margin: 0 0 4px 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
 }
 
 #custom-container-gap h1 {
-  margin: 0 0 10px 0;
-  font-size: 27px;
-  line-height: 1.2;
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  line-height: 1.25;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--navy);
 }
 
 #custom-container-gap .standfirst {
-  margin: 0 0 18px 0;
-  font-size: 15px;
+  margin: 0 0 12px 0;
+  font-size: 13.5px;
   font-weight: 400;
   color: rgba(15, 35, 71, 0.82);
-  max-width: 62ch;
+  max-width: 68ch;
 }
 
-/* Progress */
+/* Progress — compact */
 #custom-container-gap .prog {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 0 4px 0;
+  gap: 10px;
+  padding: 0;
 }
 
 #custom-container-gap .prog-track {
   position: relative;
   flex: 1;
-  height: 8px;
+  height: 6px;
   background: var(--soft);
   border-radius: 999px;
   overflow: hidden;
@@ -106,20 +124,20 @@ body {
 }
 
 #custom-container-gap .prog-num {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--navy);
-  min-width: 84px;
+  min-width: 72px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Tabs ─────────────────────────────────────────────────────── */
+/* ── Tabs (horizontal bar, more compact) ──────────────────────── */
 #custom-container-gap .tabbar {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   overflow-x: auto;
-  padding: 16px 32px 0 32px;
+  padding: 12px 32px 0 32px;
   border-bottom: 1px solid var(--line);
   scrollbar-width: thin;
 }
@@ -131,15 +149,15 @@ body {
   background: transparent;
   color: rgba(15, 35, 71, 0.66);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 10px 14px;
+  padding: 9px 12px;
   border-radius: 8px 8px 0 0;
   cursor: pointer;
   white-space: nowrap;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   transition: background-color .2s ease, color .2s ease;
 }
 
@@ -147,12 +165,12 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
   background: var(--soft);
   color: var(--navy);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
 }
 
@@ -167,49 +185,68 @@ body {
 
 #custom-container-gap .tab[aria-selected="true"] .num { background: var(--navy); color: #FFFFFF; }
 #custom-container-gap .tab .dot {
-  width: 6px; height: 6px; border-radius: 999px;
+  width: 5px; height: 5px; border-radius: 999px;
   background: var(--ok); opacity: 0; transition: opacity .25s ease;
 }
 #custom-container-gap .tab.is-visited .dot { opacity: 1; }
 
-/* ── Panels ───────────────────────────────────────────────────── */
-#custom-container-gap .panel { padding: 26px 32px 8px 32px; outline: none; }
+#custom-container-gap .tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ── Panels (flex fill, horizontal layout) ────────────────────– */
+#custom-container-gap .panels-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#custom-container-gap .panel {
+  padding: 24px 32px;
+  outline: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
 #custom-container-gap .panel[hidden] { display: none; }
 #custom-container-gap .panel:focus-visible { box-shadow: none; }
 
 #custom-container-gap .panel h2 {
-  margin: 0 0 8px 0;
-  font-size: 20px;
+  margin: 0 0 12px 0;
+  font-size: 18px;
   font-weight: 800;
   color: var(--navy);
   letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+#custom-container-gap .panel h2 svg { width: 22px; height: 22px; }
+
 #custom-container-gap .panel h3 {
-  margin: 26px 0 12px 0;
-  font-size: 13px;
+  margin: 18px 0 10px 0;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--red);
 }
 
-#custom-container-gap .panel h3:first-of-type { margin-top: 20px; }
-
 #custom-container-gap .lead {
-  margin: 0 0 20px 0;
+  margin: 0 0 16px 0;
   color: rgba(15, 35, 71, 0.82);
-  max-width: 66ch;
+  font-size: 14px;
+  max-width: 72ch;
 }
 
 #custom-container-gap .lead em { font-style: normal; font-weight: 700; color: var(--navy); }
 
-/* ── Shared card shell ────────────────────────────────────────── */
+/* ── Shared card shell ────────────────────────────────────────– */
 #custom-container-gap .card {
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 9px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   overflow: hidden;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
@@ -224,13 +261,13 @@ body {
   background: transparent;
   font-family: inherit;
   text-align: left;
-  padding: 14px 16px;
+  padding: 12px 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--navy);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -238,7 +275,7 @@ body {
 #custom-container-gap .card-head .chev {
   margin-left: auto;
   flex: none;
-  width: 18px; height: 18px;
+  width: 16px; height: 16px;
   transition: transform .25s ease;
   color: var(--red);
 }
@@ -246,11 +283,11 @@ body {
 
 #custom-container-gap .card-head .idx {
   flex: none;
-  width: 24px; height: 24px;
-  border-radius: 6px;
+  width: 22px; height: 22px;
+  border-radius: 5px;
   background: var(--navy);
   color: #fff;
-  font-size: 11.5px;
+  font-size: 10px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -258,28 +295,32 @@ body {
 }
 
 #custom-container-gap .card-body {
-  padding: 0 16px 16px 16px;
+  padding: 0 14px 12px 14px;
   border-top: 1px solid var(--line);
   margin-top: 0;
-  padding-top: 14px;
+  padding-top: 10px;
 }
 
-#custom-container-gap .lens + .lens { margin-top: 12px; }
+#custom-container-gap .lens + .lens { margin-top: 10px; }
 
 #custom-container-gap .lens {
   border-radius: 7px;
-  padding: 12px 14px;
-  font-size: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
   color: rgba(15, 35, 71, 0.9);
 }
 
 #custom-container-gap .lens h4 {
-  margin: 0 0 5px 0;
-  font-size: 10.5px;
+  margin: 0 0 4px 0;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
+#custom-container-gap .lens h4 svg { width: 14px; height: 14px; }
 #custom-container-gap .lens p { margin: 0; }
 
 #custom-container-gap .lens.expert { background: rgba(27, 58, 107, 0.07); }
@@ -291,14 +332,29 @@ body {
 #custom-container-gap.mode-expert .lens.novice { display: none; }
 #custom-container-gap.mode-novice .lens.expert { display: none; }
 
-/* ── Segmented control ────────────────────────────────────────── */
+/* ── Tab 1: grid layout (wide) ─────────────────────────────────– */
+#custom-container-gap #dims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  #custom-container-gap #dims { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap #dims { grid-template-columns: 1fr; }
+}
+
+/* ── Segmented control ────────────────────────────────────────– */
 #custom-container-gap .segment {
   display: inline-flex;
   background: var(--soft);
-  border-radius: 8px;
-  padding: 3px;
-  gap: 3px;
-  margin: 0 0 18px 0;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+  margin: 0 0 14px 0;
   flex-wrap: wrap;
 }
 
@@ -307,11 +363,11 @@ body {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: rgba(15, 35, 71, 0.7);
-  padding: 7px 13px;
-  border-radius: 6px;
+  padding: 6px 11px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease;
 }
@@ -321,27 +377,44 @@ body {
 #custom-container-gap .segment button[aria-pressed="true"] {
   background: #FFFFFF;
   color: var(--navy);
-  box-shadow: 0 1px 3px rgba(15, 35, 71, 0.16);
+  box-shadow: 0 1px 2px rgba(15, 35, 71, 0.12);
 }
 
-/* ── Working-memory meter ─────────────────────────────────────── */
+/* ── Tab 2: 2-column layout ──────────────────────────────────── */
+#custom-container-gap .tab2-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  #custom-container-gap .tab2-layout { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap .tab2-layout { grid-template-columns: 1fr; gap: 14px; }
+}
+
+#custom-container-gap .col { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Working-memory meter ─────────────────────────────────────– */
 #custom-container-gap .meter-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin: 14px 0 0 0;
-  font-size: 12px;
+  gap: 12px;
+  margin: 10px 0 0 0;
+  font-size: 11.5px;
   font-weight: 600;
   color: rgba(15, 35, 71, 0.75);
 }
 
-#custom-container-gap .meter-legend span { display: inline-flex; align-items: center; gap: 6px; }
-#custom-container-gap .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+#custom-container-gap .meter-legend span { display: inline-flex; align-items: center; gap: 5px; }
+#custom-container-gap .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
 
 #custom-container-gap .meter {
   display: flex;
   width: 100%;
-  height: 46px;
+  height: 42px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -353,51 +426,51 @@ body {
   border: none;
   height: 100%;
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 800;
   color: #FFFFFF;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width .5s cubic-bezier(.22,.61,.36,1), filter .2s ease, opacity .2s ease;
-  padding: 0 4px;
+  transition: width .5s cubic-bezier(.22,.61,.36,1), filter .2s ease;
+  padding: 0 3px;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
 }
 
 #custom-container-gap .seg:hover { filter: brightness(1.08); }
-#custom-container-gap .seg[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 4px rgba(15,35,71,.55); }
+#custom-container-gap .seg[aria-pressed="true"] { box-shadow: inset 0 0 0 2px rgba(255,255,255,.8); }
 #custom-container-gap .seg.intrinsic { background: var(--navy); }
 #custom-container-gap .seg.germane { background: #2E7D5B; }
 #custom-container-gap .seg.extraneous { background: var(--red); }
-#custom-container-gap .seg.is-zero { background: repeating-linear-gradient(45deg, #C9D2DE, #C9D2DE 6px, #DCE3EC 6px, #DCE3EC 12px); color: var(--ink); }
+#custom-container-gap .seg.is-zero { background: repeating-linear-gradient(45deg, #C9D2DE, #C9D2DE 5px, #DCE3EC 5px, #DCE3EC 10px); color: var(--ink); }
 
 #custom-container-gap .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 16px 0 0 0;
-  padding: 8px 14px;
+  gap: 7px;
+  margin: 12px 0 0 0;
+  padding: 7px 12px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   transition: background-color .3s ease, color .3s ease;
 }
 
 #custom-container-gap .badge.ok { background: var(--ok-bg); color: var(--ok); }
 #custom-container-gap .badge.warn { background: var(--warn-bg); color: var(--warn); }
-#custom-container-gap .badge .pip { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+#custom-container-gap .badge .pip { width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
 
 #custom-container-gap .callout {
-  margin: 16px 0 0 0;
-  padding: 15px 16px;
+  margin: 12px 0 0 0;
+  padding: 13px 14px;
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-left: 3px solid var(--navy);
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: 7px;
+  font-size: 13px;
   color: rgba(15, 35, 71, 0.9);
   transition: border-left-color .25s ease;
 }
@@ -405,17 +478,24 @@ body {
 #custom-container-gap .callout strong { color: var(--navy); }
 #custom-container-gap .callout .tag {
   display: inline-block;
-  margin-bottom: 6px;
-  font-size: 10.5px;
+  margin-bottom: 5px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--red);
 }
 
-/* ── Persona cards ────────────────────────────────────────────── */
-#custom-container-gap .personas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-@media (max-width: 640px) { #custom-container-gap .personas { grid-template-columns: 1fr; } }
+/* ── Persona cards (3-col grid) ───────────────────────────────– */
+#custom-container-gap .personas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap .personas { grid-template-columns: 1fr; }
+}
 
 #custom-container-gap .persona {
   appearance: none;
@@ -423,8 +503,8 @@ body {
   text-align: left;
   background: #FFFFFF;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 14px;
+  border-radius: 8px;
+  padding: 12px;
   cursor: pointer;
   transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   color: var(--ink);
@@ -434,29 +514,41 @@ body {
 
 #custom-container-gap .persona[aria-expanded="true"] {
   border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(204, 34, 41, 0.1);
+  box-shadow: 0 0 0 2px rgba(204, 34, 41, 0.1);
 }
 
-#custom-container-gap .persona .share { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-#custom-container-gap .persona h4 { margin: 4px 0 6px 0; font-size: 15.5px; font-weight: 800; color: var(--navy); }
-#custom-container-gap .persona .brief { margin: 0; font-size: 13px; color: rgba(15, 35, 71, 0.78); }
-#custom-container-gap .persona .detail { margin: 10px 0 0 0; font-size: 13px; color: rgba(15, 35, 71, 0.9); border-top: 1px dashed var(--line); padding-top: 10px; }
+#custom-container-gap .persona .share { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 5px; }
+#custom-container-gap .persona .share svg { width: 14px; height: 14px; }
+#custom-container-gap .persona h4 { margin: 3px 0 5px 0; font-size: 14px; font-weight: 800; color: var(--navy); }
+#custom-container-gap .persona .brief { margin: 0; font-size: 12.5px; color: rgba(15, 35, 71, 0.78); }
+#custom-container-gap .persona .detail { margin: 8px 0 0 0; font-size: 12.5px; color: rgba(15, 35, 71, 0.9); border-top: 1px dashed var(--line); padding-top: 8px; }
 #custom-container-gap .persona .detail[hidden] { display: none; }
 
 #custom-container-gap .rule-callout {
-  margin: 16px 0 0 0;
-  padding: 14px 16px;
-  border-radius: 9px;
+  margin: 12px 0 0 0;
+  padding: 12px 13px;
+  border-radius: 8px;
   background: linear-gradient(180deg, rgba(27,58,107,.06), rgba(27,58,107,.02));
   border: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: 13px;
   color: rgba(15, 35, 71, 0.92);
 }
 #custom-container-gap .rule-callout strong { color: var(--navy); }
 
-/* ── Playbook grid ────────────────────────────────────────────── */
-#custom-container-gap .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-@media (max-width: 640px) { #custom-container-gap .grid { grid-template-columns: 1fr; } }
+/* ── Tab 3: 3×2 grid (playbook) ──────────────────────────────── */
+#custom-container-gap .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  #custom-container-gap .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap .grid { grid-template-columns: 1fr; }
+}
 
 #custom-container-gap .flip {
   appearance: none;
@@ -464,10 +556,10 @@ body {
   text-align: left;
   background: #FFFFFF;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 15px;
+  border-radius: 8px;
+  padding: 13px;
   cursor: pointer;
-  min-height: 132px;
+  min-height: 120px;
   display: flex;
   flex-direction: column;
   color: var(--ink);
@@ -476,132 +568,154 @@ body {
 }
 
 #custom-container-gap .flip:hover { border-color: var(--navy); transform: translateY(-1px); }
-#custom-container-gap .flip[aria-expanded="true"] { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,58,107,.1); }
+#custom-container-gap .flip[aria-expanded="true"] { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(27,58,107,.1); }
 #custom-container-gap .flip[aria-expanded="true"]::after {
   content: '';
-  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-  background: var(--red); border-radius: 9px 0 0 9px;
+  position: absolute; left: 0; top: 0; bottom: 0; width: 2.5px;
+  background: var(--red); border-radius: 8px 0 0 8px;
 }
 
 #custom-container-gap .flip .kicker {
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--red); margin-bottom: 7px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 5px;
 }
-#custom-container-gap .flip .face-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 0 0 8px 0; line-height: 1.25; }
-#custom-container-gap .flip .face-body { margin: 0; font-size: 13px; color: rgba(15, 35, 71, 0.85); }
+#custom-container-gap .flip .kicker svg { width: 13px; height: 13px; }
+#custom-container-gap .flip .face-title { font-size: 14px; font-weight: 800; color: var(--navy); margin: 0 0 6px 0; line-height: 1.25; }
+#custom-container-gap .flip .face-body { margin: 0; font-size: 12.5px; color: rgba(15, 35, 71, 0.85); }
 #custom-container-gap .flip .face-body[hidden] { display: none; }
 #custom-container-gap .flip .hint {
-  margin-top: auto; padding-top: 10px; font-size: 11px; font-weight: 700;
-  color: rgba(15, 35, 71, 0.55); display: flex; align-items: center; gap: 5px;
+  margin-top: auto; padding-top: 8px; font-size: 10.5px; font-weight: 700;
+  color: rgba(15, 35, 71, 0.55); display: flex; align-items: center; gap: 4px;
 }
-#custom-container-gap .flip .ba { display: block; margin-top: 7px; }
+#custom-container-gap .flip .ba { display: block; margin-top: 6px; }
 #custom-container-gap .flip .before { color: #9B1C22; font-weight: 700; }
 #custom-container-gap .flip .after { color: var(--ok); font-weight: 700; }
 
 #custom-container-gap .counter {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em;
   color: var(--navy); background: var(--soft);
-  padding: 6px 12px; border-radius: 999px; margin: 0 0 14px 0;
+  padding: 5px 11px; border-radius: 999px; margin: 0 0 12px 0;
 }
 
-/* ── Checklist ────────────────────────────────────────────────── */
+#custom-container-gap .counter svg { width: 14px; height: 14px; }
+
+/* ── Tab 4: 2-column split ───────────────────────────────────── */
+#custom-container-gap .tab4-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 1024px) {
+  #custom-container-gap .tab4-layout { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap .tab4-layout { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ── Checklist ───────────────────────────────────────────────── */
 #custom-container-gap .stage {
   background: #FFFFFF;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 4px 16px 10px 16px;
+  border-radius: 8px;
+  padding: 3px 13px 8px 13px;
   margin-bottom: 10px;
 }
 
 #custom-container-gap .stage-title {
-  display: flex; align-items: center; gap: 9px;
-  margin: 12px 0 8px 0; font-size: 12px; font-weight: 800;
-  letter-spacing: 0.07em; text-transform: uppercase; color: var(--navy);
+  display: flex; align-items: center; gap: 8px;
+  margin: 10px 0 7px 0; font-size: 11px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy);
 }
+#custom-container-gap .stage-title svg { width: 16px; height: 16px; }
 #custom-container-gap .stage-title .n {
-  width: 18px; height: 18px; border-radius: 5px; background: var(--navy); color: #fff;
-  font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 4px; background: var(--navy); color: #fff;
+  font-size: 9px; display: inline-flex; align-items: center; justify-content: center;
 }
 
 #custom-container-gap .check {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 9px 0; border-top: 1px solid var(--soft);
-  font-size: 14px; color: rgba(15, 35, 71, 0.9); cursor: pointer;
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 8px 0; border-top: 1px solid var(--soft);
+  font-size: 13px; color: rgba(15, 35, 71, 0.9); cursor: pointer;
 }
 
 #custom-container-gap .check input {
   appearance: none; -webkit-appearance: none;
-  width: 19px; height: 19px; flex: none; margin: 1px 0 0 0;
-  border: 1.5px solid rgba(15, 35, 71, 0.4); border-radius: 5px;
+  width: 18px; height: 18px; flex: none; margin: 1px 0 0 0;
+  border: 1.5px solid rgba(15, 35, 71, 0.4); border-radius: 4px;
   background: #FFFFFF; cursor: pointer; position: relative;
   transition: background-color .18s ease, border-color .18s ease;
 }
 #custom-container-gap .check input:checked { background: var(--navy); border-color: var(--navy); }
 #custom-container-gap .check input:checked::after {
-  content: ''; position: absolute; left: 5.5px; top: 2px;
-  width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0;
+  content: ''; position: absolute; left: 5px; top: 1.5px;
+  width: 5px; height: 10px; border: solid #fff; border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
 #custom-container-gap .check input:focus-visible { outline: 3px solid rgba(204,34,41,.4); outline-offset: 2px; }
 #custom-container-gap .check input:checked + span { color: rgba(15, 35, 71, 0.55); text-decoration: line-through; text-decoration-color: rgba(15,35,71,.3); }
 
-/* ── Support panel ────────────────────────────────────────────── */
+/* ── Support panel ────────────────────────────────────────────– */
 #custom-container-gap .ticket {
-  margin-top: 18px;
+  margin-top: 0;
   border: 1px dashed var(--line);
-  border-radius: 9px;
-  padding: 16px;
+  border-radius: 8px;
+  padding: 13px;
   background: #FFFFFF;
   transition: border-color .3s ease, opacity .3s ease;
 }
 #custom-container-gap .ticket.is-locked { opacity: 0.55; border-style: dashed; }
 #custom-container-gap .ticket.is-unlocked { border-style: solid; border-color: var(--ok); }
-#custom-container-gap .ticket h3 { margin: 0 0 4px 0; }
-#custom-container-gap .ticket .lock-note { margin: 0 0 14px 0; font-size: 13px; color: rgba(15, 35, 71, 0.7); }
+#custom-container-gap .ticket h3 { margin: 0 0 3px 0; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+#custom-container-gap .ticket h3 svg { width: 16px; height: 16px; }
+#custom-container-gap .ticket .lock-note { margin: 0 0 11px 0; font-size: 12px; color: rgba(15, 35, 71, 0.7); }
 
-#custom-container-gap .field { margin-bottom: 12px; }
-#custom-container-gap .field label { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 5px; letter-spacing: .02em; }
+#custom-container-gap .field { margin-bottom: 10px; }
+#custom-container-gap .field label { display: block; font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: .03em; }
 #custom-container-gap .field input,
 #custom-container-gap .field textarea {
-  width: 100%; font-family: inherit; font-size: 13.5px; color: var(--ink);
-  border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px;
+  width: 100%; font-family: inherit; font-size: 12.5px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
   background: var(--surface); transition: border-color .2s ease, background-color .2s ease;
 }
-#custom-container-gap .field textarea { resize: vertical; min-height: 62px; }
+#custom-container-gap .field textarea { resize: vertical; min-height: 56px; }
 #custom-container-gap .field input:focus,
 #custom-container-gap .field textarea:focus { outline: none; border-color: var(--navy); background: #FFFFFF; }
 #custom-container-gap .field input:disabled,
 #custom-container-gap .field textarea:disabled { opacity: .6; cursor: not-allowed; }
 
-/* ── Buttons ──────────────────────────────────────────────────── */
+/* ── Buttons ──────────────────────────────────────────────────– */
 #custom-container-gap .btn {
-  appearance: none; font-family: inherit; font-size: 13.5px; font-weight: 700;
-  padding: 10px 18px; border-radius: 7px; border: 1px solid transparent;
+  appearance: none; font-family: inherit; font-size: 12.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: 6px; border: 1px solid transparent;
   cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
+  display: flex; align-items: center; gap: 6px;
 }
+#custom-container-gap .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 #custom-container-gap .btn.primary { background: var(--navy); color: #FFFFFF; }
 #custom-container-gap .btn.primary:hover:not(:disabled) { background: var(--red); }
 #custom-container-gap .btn.ghost { background: transparent; color: var(--navy); border-color: var(--line); }
 #custom-container-gap .btn.ghost:hover:not(:disabled) { border-color: var(--navy); background: var(--soft); }
 #custom-container-gap .btn:disabled { opacity: .45; cursor: not-allowed; }
-#custom-container-gap .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+#custom-container-gap .btn-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 2px; }
 
 #custom-container-gap .copied {
-  font-size: 12.5px; font-weight: 800; color: var(--ok);
-  opacity: 0; transition: opacity .25s ease; margin-left: 4px;
+  font-size: 11.5px; font-weight: 800; color: var(--ok);
+  opacity: 0; transition: opacity .25s ease; margin-left: 3px;
 }
 #custom-container-gap .copied.on { opacity: 1; }
 
-/* ── Footer nav ───────────────────────────────────────────────── */
+/* ── Footer nav ───────────────────────────────────────────────– */
 #custom-container-gap .footnav {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 18px 32px 24px 32px; border-top: 1px solid var(--line); margin-top: 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 32px 16px 32px; border-top: 1px solid var(--line); background: #FFFFFF;
 }
-@media (max-width: 768px) { #custom-container-gap .footnav { padding: 16px 16px 20px 16px; } }
-#custom-container-gap .footnav .step { font-size: 12px; font-weight: 700; color: rgba(15, 35, 71, 0.6); font-variant-numeric: tabular-nums; }
+#custom-container-gap .footnav .step { font-size: 11px; font-weight: 700; color: rgba(15, 35, 71, 0.6); font-variant-numeric: tabular-nums; }
 
-/* ── Focus & motion ───────────────────────────────────────────── */
+/* ── Focus & motion ───────────────────────────────────────────– */
 #custom-container-gap button:focus-visible,
 #custom-container-gap input:focus-visible,
 #custom-container-gap textarea:focus-visible {
@@ -622,15 +736,22 @@ body {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* ── SVG icon defaults ───────────────────────────────────────── */
+#custom-container-gap svg {
+  color: currentColor;
+  overflow: visible;
+}
 </style>
 </head>
 <body>
 <div id="custom-container-gap" role="region" aria-label="Bridging the Expert–Novice Gap in Tech Training">
 
-  <div class="pad">
+  <!-- HEADER (compact, horizontal) -->
+  <div class="header-wrap">
     <p class="eyebrow">Instructional design · cognitive load</p>
-    <h1>Bridging the Expert–Novice Gap in Tech Training</h1>
-    <p class="standfirst">Four sections, one idea: the gap between an expert and a novice is not intelligence. It is mental architecture — and it can be designed for.</p>
+    <h1>Bridging the Expert–Novice Gap</h1>
+    <p class="standfirst">The gap between expert and novice is not intelligence. It is mental architecture — and it can be designed for.</p>
 
     <div class="prog">
       <div class="prog-track" id="progTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Module progress">
@@ -640,269 +761,364 @@ body {
     </div>
   </div>
 
+  <!-- TAB BAR (compact horizontal) -->
   <nav class="tabbar" role="tablist" aria-label="Module sections">
     <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0" data-tab="1">
-      <span class="num" aria-hidden="true">1</span> The Brain Gap <span class="dot" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">1</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v2h3l1 6h-1.5m-14 0H3l1-6h3v-2"/><circle cx="8" cy="13" r="2.5"/><circle cx="16" cy="13" r="2.5"/></svg>
+      The Brain Gap <span class="dot" aria-hidden="true"></span>
     </button>
     <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1" data-tab="2">
-      <span class="num" aria-hidden="true">2</span> Why Learners Freeze <span class="dot" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">2</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3H4V7z"/><path d="M14 7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3h-6V7z"/><path d="M4 12h6v2H4z"/><path d="M14 12h6v2h-6z"/><path d="M4 16h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/><path d="M14 16h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>
+      Why Learners Freeze <span class="dot" aria-hidden="true"></span>
     </button>
     <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1" data-tab="3">
-      <span class="num" aria-hidden="true">3</span> Clarity Playbook <span class="dot" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">3</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4l1 4h-6l1-4z"/><path d="M4 6l3 2v7a5 5 0 0 0 5 5 5 5 0 0 0 5-5v-7l3-2"/><path d="M9 9h6"/><path d="M9 12h6"/></svg>
+      Clarity Playbook <span class="dot" aria-hidden="true"></span>
     </button>
     <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1" data-tab="4">
-      <span class="num" aria-hidden="true">4</span> Accountability <span class="dot" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">4</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h2"/></svg>
+      Accountability <span class="dot" aria-hidden="true"></span>
     </button>
   </nav>
 
-  <!-- ══════════ PANEL 1 ══════════ -->
-  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
-    <h2>The Brain Gap</h2>
-    <p class="lead">Learning technology isn’t about raw intelligence; it is about <em>mental architecture</em>. Experts and novices look at the exact same screen and literally process two different realities.</p>
+  <!-- PANELS (flex fill) -->
+  <div class="panels-wrapper">
 
-    <div class="segment" role="group" aria-label="Choose which lens to view the five dimensions through">
-      <button type="button" data-view="side" aria-pressed="true">Side-by-Side</button>
-      <button type="button" data-view="expert" aria-pressed="false">Expert Brain</button>
-      <button type="button" data-view="novice" aria-pressed="false">Novice Brain</button>
-    </div>
+    <!-- ══════════ PANEL 1 ══════════ -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        The Brain Gap
+      </h2>
+      <p class="lead">Learning technology isn't about raw intelligence; it is about <em>mental architecture</em>. Experts and novices look at the exact same screen and literally process two different realities.</p>
 
-    <div id="dims">
-      <div class="card">
-        <button class="card-head" aria-expanded="false" aria-controls="dim-1" data-card>
-          <span class="idx" aria-hidden="true">1</span>
-          <span>Working Memory (Chunking)</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="card-body" id="dim-1" hidden>
-          <div class="lens expert"><h4>Expert</h4><p>Sees a file path, command, or JSON block as <strong>1 single pattern</strong> (a chunk), leaving plenty of mental RAM free.</p></div>
-          <div class="lens novice"><h4>Novice</h4><p>Sees every slash, bracket, quote and command as a <strong>separate item</strong>. Working memory (~4–7 items) overflows instantly, causing a freeze.</p></div>
+      <div class="segment" role="group" aria-label="Choose which lens to view the five dimensions through">
+        <button type="button" data-view="side" aria-pressed="true">Side-by-Side</button>
+        <button type="button" data-view="expert" aria-pressed="false">Expert Brain</button>
+        <button type="button" data-view="novice" aria-pressed="false">Novice Brain</button>
+      </div>
+
+      <div id="dims">
+        <div class="card">
+          <button class="card-head" aria-expanded="false" aria-controls="dim-1" data-card>
+            <span class="idx" aria-hidden="true">1</span>
+            <span>Working Memory (Chunking)</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="card-body" id="dim-1" hidden>
+            <div class="lens expert"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg> Expert</h4><p>Sees a file path, command, or JSON block as <strong>1 single pattern</strong> (a chunk), leaving plenty of mental RAM free.</p></div>
+            <div class="lens novice"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg> Novice</h4><p>Sees every slash, bracket, quote and command as a <strong>separate item</strong>. Working memory (~4–7 items) overflows instantly, causing a freeze.</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="card-head" aria-expanded="false" aria-controls="dim-2" data-card>
+            <span class="idx" aria-hidden="true">2</span>
+            <span>Navigation Style</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="card-body" id="dim-2" hidden>
+            <div class="lens expert"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l1.5 2h7.5v9l-2.5 3-2.5-3v-6H8v6l-2.5 3-2.5-3V4h7.5L12 2z"/></svg> Expert</h4><p>Uses a <strong>spatial mental map</strong> — interconnected nodes, logic flows, cause and effect. Can improvise a detour without losing the thread.</p></div>
+            <div class="lens novice"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18M3 6h18m0 12h-18"/></svg> Novice</h4><p>Relies on a <strong>linear recipe</strong> (Step 1 → Step 2 → Step 3). Needs a solid rail to hold onto; a detour reads as failure.</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="card-head" aria-expanded="false" aria-controls="dim-3" data-card>
+            <span class="idx" aria-hidden="true">3</span>
+            <span>Starting Point</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="card-body" id="dim-3" hidden>
+            <div class="lens expert"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6m0-6l-6 6"/></svg> Expert</h4><p>Suffers the <strong>Curse of Knowledge</strong>: steps 1–3 are automated like breathing, so they unconsciously start explaining at step 4.</p></div>
+            <div class="lens novice"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7v5m0 2v.5"/></svg> Novice</h4><p>Steps 1–3 are exactly where the floor drops out. Unstated basics create <strong>immediate disorientation</strong>.</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="card-head" aria-expanded="false" aria-controls="dim-4" data-card>
+            <span class="idx" aria-hidden="true">4</span>
+            <span>Ambiguity — The 2% Trap</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="card-body" id="dim-4" hidden>
+            <div class="lens expert"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 12c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Expert</h4><p>Sees 98% clarity as a fun <strong>2% sandbox</strong> to test, probe and solve using error logs and undo states.</p></div>
+            <div class="lens novice"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 12c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M12 15.5v4"/></svg> Novice</h4><p>Sees 98% clarity as <strong>100% doubt</strong>. That missing 2% triggers fear of breaking the system or looking incompetent.</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="card-head" aria-expanded="false" aria-controls="dim-5" data-card>
+            <span class="idx" aria-hidden="true">5</span>
+            <span>What Helps Them Learn — Expertise Reversal</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="card-body" id="dim-5" hidden>
+            <div class="lens expert"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l1.5-2 1.5 2"/><path d="M9 10v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4"/><path d="M18.5 12l1.5-2 1.5 2"/><path d="M20 10v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-4"/></svg> Expert</h4><p>Thrives on <strong>open-ended exploration</strong> and big-picture goals; rigid step-by-step rules slow them down.</p></div>
+            <div class="lens novice"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l2-2 3 3 9-9"/></svg> Novice</h4><p>Thrives on <strong>explicit, step-by-step worked examples</strong>; open-ended "figure it out" tasks cause cognitive collapse.</p></div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <button class="card-head" aria-expanded="false" aria-controls="dim-2" data-card>
-          <span class="idx" aria-hidden="true">2</span>
-          <span>Navigation Style</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="card-body" id="dim-2" hidden>
-          <div class="lens expert"><h4>Expert</h4><p>Uses a <strong>spatial mental map</strong> — interconnected nodes, logic flows, cause and effect. Can improvise a detour without losing the thread.</p></div>
-          <div class="lens novice"><h4>Novice</h4><p>Relies on a <strong>linear recipe</strong> (Step 1 → Step 2 → Step 3). Needs a solid rail to hold onto; a detour reads as failure.</p></div>
+    <!-- ══════════ PANEL 2 ══════════ -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M4 8h16"/><path d="M8 3v14"/></svg>
+        Why Learners Freeze
+      </h2>
+      <p class="lead">Cognitive load is a budget, not a moral quality. When friction eats the budget, nothing is left for learning — no matter how motivated the learner is.</p>
+
+      <div class="tab2-layout">
+        <!-- Left column: Working Memory Budget -->
+        <div class="col">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M8 3v4M16 3v4"/></svg>
+            Working Memory Budget
+          </h3>
+
+          <div class="segment" role="group" aria-label="Choose a training design state">
+            <button type="button" data-friction="low" aria-pressed="true">Clean Training</button>
+            <button type="button" data-friction="high" aria-pressed="false">Bare-Metal</button>
+          </div>
+
+          <div class="meter" id="meter" role="group" aria-label="Working memory allocation across three load types">
+            <button type="button" class="seg intrinsic" id="segIntrinsic" aria-pressed="false" style="width:35%" title="Intrinsic load">Intrinsic 35%</button>
+            <button type="button" class="seg germane" id="segGermane" aria-pressed="false" style="width:55%" title="Germane load">Germane 55%</button>
+            <button type="button" class="seg extraneous" id="segExtraneous" aria-pressed="false" style="width:10%" title="Extraneous load">Extraneous 10%</button>
+          </div>
+
+          <div class="meter-legend" aria-hidden="true">
+            <span><span class="swatch" style="background:#1B3A6B"></span> Intrinsic</span>
+            <span><span class="swatch" style="background:#2E7D5B"></span> Germane</span>
+            <span><span class="swatch" style="background:#CC2229"></span> Extraneous</span>
+          </div>
+
+          <div class="badge ok" id="loadBadge"><span class="pip" aria-hidden="true"></span><span id="loadBadgeText">Optimal Learning Zone</span></div>
+
+          <div class="callout" id="loadCallout" role="status" aria-live="polite">
+            <span class="tag">Select a segment</span>
+            <p style="margin:0">Click any segment of the meter to see what that load type means — and whose job it is to manage it.</p>
+          </div>
+        </div>
+
+        <!-- Right column: Audience Split -->
+        <div class="col">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M17 20c0-2.21-2.69-4-6-4s-6 1.79-6 4"/></svg>
+            Who You're Designing For
+          </h3>
+
+          <div class="personas" id="personas">
+            <button type="button" class="persona" aria-expanded="false" aria-controls="persona-1" data-persona>
+              <span class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l1.5 2h7.5v9l-2.5 3-2.5-3v-6H8v6l-2.5 3-2.5-3V4h7.5L12 2z"/></svg> ~10–15%</span>
+              <h4>The Builders</h4>
+              <p class="brief">Tech tinkerers.</p>
+              <p class="detail" id="persona-1" hidden>Want raw config files, CLIs and architectural mechanics. They handle the missing 2% effortlessly — friction is their playground.</p>
+            </button>
+            <button type="button" class="persona" aria-expanded="false" aria-controls="persona-2" data-persona>
+              <span class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M17 20c0-2.21-2.69-4-6-4s-6 1.79-6 4"/></svg> ~70%</span>
+              <h4>The Operators</h4>
+              <p class="brief">The vast majority.</p>
+              <p class="detail" id="persona-2" hidden>They don't care how the engine works; they want clear levers, templates and safe guardrails to get their job done faster.</p>
+            </button>
+            <button type="button" class="persona" aria-expanded="false" aria-controls="persona-3" data-persona>
+              <span class="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8v4m0 2v.5"/></svg> ~15–20%</span>
+              <h4>The Hesitants</h4>
+              <p class="brief">Risk-averse.</p>
+              <p class="detail" id="persona-3" hidden>Digital paralysis: worried about corrupting data or making a public mistake. They need reassurance and undo paths before they need features.</p>
+            </button>
+          </div>
+
+          <div class="rule-callout">
+            <strong>Design rule:</strong> when you force Operators and Hesitants into Builder-level friction — like manually balancing JSON commas in Notepad — cognitive rejection is guaranteed.
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <button class="card-head" aria-expanded="false" aria-controls="dim-3" data-card>
-          <span class="idx" aria-hidden="true">3</span>
-          <span>Starting Point</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+    <!-- ══════════ PANEL 3 ══════════ -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6"/><path d="M9 13h6"/></svg>
+        The Clarity Playbook
+      </h2>
+      <p class="lead">Six practices that close the gap. Open each card for the concrete before/after move.</p>
+
+      <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="exploredCount">Explored: 0 / 6</span></div>
+
+      <div class="grid" id="playbook">
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-1">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M4 8h16m-10 4h6"/></svg>
+            01 · Zero-state
+          </span>
+          <p class="face-title">State your assumptions</p>
+          <p class="face-body" id="flip-1" data-front>Before writing Step 1, list what must already be true on the learner's screen, and define the jargon doing heavy lifting.</p>
+          <p class="face-body" data-back hidden><span class="after">Do this:</span> add a 1-sentence "Before You Begin" banner at the top of every module, paired with a quick-reference glossary tooltip.</p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
         </button>
-        <div class="card-body" id="dim-3" hidden>
-          <div class="lens expert"><h4>Expert</h4><p>Suffers the <strong>Curse of Knowledge</strong>: steps 1–3 are automated like breathing, so they unconsciously start explaining at step 4.</p></div>
-          <div class="lens novice"><h4>Novice</h4><p>Steps 1–3 are exactly where the floor drops out. Unstated basics create <strong>immediate disorientation</strong>.</p></div>
+
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-2">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg>
+            02 · Anchors
+          </span>
+          <p class="face-title">Use visual anchors</p>
+          <p class="face-body" id="flip-2" data-front>Novices don't see system architecture; they see a cluttered UI. Always state <em>where it lives</em> and <em>what it looks like</em>.</p>
+          <p class="face-body" data-back hidden><span class="before">Before:</span> "Navigate to your user queue."<span class="ba"><span class="after">After:</span> "Look at the top-right toolbar. Click the bell icon (Notifications)."</span></p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
+        </button>
+
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-3">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+            03 · The last 2%
+          </span>
+          <p class="face-title">Define "normal"</p>
+          <p class="face-body" id="flip-3" data-front>Tell learners what success — and normal weirdness — looks like, so they don't panic during silent or delayed states.</p>
+          <p class="face-body" data-back hidden><span class="after">After:</span> "Once submitted, the screen will go blank for 3–5 seconds before showing a green banner. This is normal."</p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
+        </button>
+
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-4">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M4 10h16"/></svg>
+            04 · Layers
+          </span>
+          <p class="face-title">Separate concept from action</p>
+          <p class="face-body" id="flip-4" data-front>Keep training dual-layered and use worked examples before solo tasks. Put "why this works" in an optional dropdown; keep execution clean.</p>
+          <p class="face-body" data-back hidden><span class="after">Structure:</span> 1) Go here → 2) Click this exact thing → 3) Verify you see this result.</p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
+        </button>
+
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-5">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M4 6h16m0 12h-16"/></svg>
+            05 · Tripwires
+          </span>
+          <p class="face-title">Eliminate bare-metal traps</p>
+          <p class="face-body" id="flip-5" data-front>Automate or pave over OS-level tripwires, so learners spend brainpower on the lesson — not on Windows/Mac quirks.</p>
+          <p class="face-body" data-back hidden><span class="after">Do this:</span> use <code>%USERPROFILE%</code> or <code>$HOME</code> instead of hardcoded paths; ship sandboxes or config generators instead of raw JSON editing.</p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
+        </button>
+
+        <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-6">
+          <span class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h2"/></svg>
+            06 · Blind spots
+          </span>
+          <p class="face-title">Run the Cold Reader test</p>
+          <p class="face-body" id="flip-6" data-front>Your expert brain cannot spot your own blind spots. Have one non-technical peer walk through your draft silently, with zero coaching.</p>
+          <p class="face-body" data-back hidden><strong>Watch for:</strong> every moment they pause, squint, or ask "wait, where is that?" Each pause is an invisible 2% gap to patch.</p>
+          <span class="hint" aria-hidden="true">Click to flip</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════ PANEL 4 ══════════ -->
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M17 20c0-2.21-2.69-4-6-4s-6 1.79-6 4"/></svg>
+        Balancing Accountability
+      </h2>
+      <p class="lead">Aim for 95% clarity — "unblocking independence" — not 100% spoon-feeding. Your job is to remove invisible trenches from the road; the learner's job is to drive the car.</p>
+
+      <div class="tab4-layout">
+        <!-- Left: Checklist -->
+        <div>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 10-10"/></svg>
+            Pre-Flight Checklist
+          </h3>
+          <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="checkCount">0 / 7 checks completed</span></div>
+
+          <div class="stage">
+            <p class="stage-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M4 10h16"/></svg>
+              <span class="n" aria-hidden="true">1</span> Basics
+            </p>
+            <label class="check"><input type="checkbox" data-check data-label="I saved the file"><span>I saved the file (<kbd>Ctrl + S</kbd> / <kbd>Cmd + S</kbd>).</span></label>
+            <label class="check"><input type="checkbox" data-check data-label="I restarted my terminal or app after changing config"><span>I restarted my terminal or app after changing config or environment variable.</span></label>
+            <label class="check"><input type="checkbox" data-check data-label="I am running the command from the correct folder"><span>I am running the command from the correct folder.</span></label>
+          </div>
+
+          <div class="stage">
+            <p class="stage-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M8 3v4M16 3v4"/></svg>
+              <span class="n" aria-hidden="true">2</span> Details
+            </p>
+            <label class="check"><input type="checkbox" data-check data-label="I compared my text side-by-side with the worked example"><span>I compared my text side-by-side with the worked example.</span></label>
+            <label class="check"><input type="checkbox" data-check data-label="All brackets, braces and quotes are properly paired"><span>All brackets, braces and quotes (<code>{ }</code>, <code>[ ]</code>, <code>" "</code>) are properly paired.</span></label>
+            <label class="check"><input type="checkbox" data-check data-label="I checked for a missing or accidental extra comma"><span>I checked for a missing or accidental extra comma.</span></label>
+          </div>
+
+          <div class="stage">
+            <p class="stage-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M17 20c0-2.21-2.69-4-6-4s-6 1.79-6 4"/></svg>
+              <span class="n" aria-hidden="true">3</span> Ownership
+            </p>
+            <label class="check"><input type="checkbox" data-check data-label="I read the actual error text for a line number or missing file name"><span>I read the actual error text for a line number or missing file name.</span></label>
+          </div>
+        </div>
+
+        <!-- Right: Ticket Builder -->
+        <div>
+          <div class="ticket is-locked" id="ticket">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2M9 9h6M9 13h6"/></svg>
+              Support Request
+            </h3>
+            <p class="lock-note" id="lockNote">Complete all 7 checks to unlock. A good request is the difference between one reply and five.</p>
+
+            <div class="field">
+              <label for="f-step">Exact step or command I ran</label>
+              <input type="text" id="f-step" placeholder="e.g. npm run build" disabled>
+            </div>
+            <div class="field">
+              <label for="f-error">Exact error message</label>
+              <textarea id="f-error" placeholder="Paste the full error, including the line number" disabled></textarea>
+            </div>
+            <div class="field">
+              <label for="f-checked">What I already checked</label>
+              <textarea id="f-checked" disabled></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="copyBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Copy ticket
+              </button>
+              <button type="button" class="btn ghost" id="resetBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2-9.12"/></svg>
+                Reset
+              </button>
+              <span class="copied" id="copiedMsg" role="status" aria-live="polite">Copied!</span>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <button class="card-head" aria-expanded="false" aria-controls="dim-4" data-card>
-          <span class="idx" aria-hidden="true">4</span>
-          <span>Ambiguity — The 2% Trap</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="card-body" id="dim-4" hidden>
-          <div class="lens expert"><h4>Expert</h4><p>Sees 98% clarity as a fun <strong>2% sandbox</strong> to test, probe and solve using error logs and undo states.</p></div>
-          <div class="lens novice"><h4>Novice</h4><p>Sees 98% clarity as <strong>100% doubt</strong>. That missing 2% triggers fear of breaking the system or looking incompetent.</p></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <button class="card-head" aria-expanded="false" aria-controls="dim-5" data-card>
-          <span class="idx" aria-hidden="true">5</span>
-          <span>What Helps Them Learn — Expertise Reversal</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="card-body" id="dim-5" hidden>
-          <div class="lens expert"><h4>Expert</h4><p>Thrives on <strong>open-ended exploration</strong> and big-picture goals; rigid step-by-step rules slow them down.</p></div>
-          <div class="lens novice"><h4>Novice</h4><p>Thrives on <strong>explicit, step-by-step worked examples</strong>; open-ended “figure it out” tasks cause cognitive collapse.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ PANEL 2 ══════════ -->
-  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
-    <h2>Why Learners Freeze</h2>
-    <p class="lead">Cognitive load is a budget, not a moral quality. When friction eats the budget, nothing is left for learning — no matter how motivated the learner is.</p>
-
-    <h3>Section A · Working memory budget</h3>
-
-    <div class="segment" role="group" aria-label="Choose a training design state">
-      <button type="button" data-friction="low" aria-pressed="true">Clean Training (Low Friction)</button>
-      <button type="button" data-friction="high" aria-pressed="false">Bare-Metal Training (High Friction)</button>
-    </div>
-
-    <div class="meter" id="meter" role="group" aria-label="Working memory allocation across three load types">
-      <button type="button" class="seg intrinsic" id="segIntrinsic" aria-pressed="false" style="width:35%" title="Intrinsic load">Intrinsic 35%</button>
-      <button type="button" class="seg germane" id="segGermane" aria-pressed="false" style="width:55%" title="Germane load">Germane 55%</button>
-      <button type="button" class="seg extraneous" id="segExtraneous" aria-pressed="false" style="width:10%" title="Extraneous load">Extraneous 10%</button>
-    </div>
-
-    <div class="meter-legend" aria-hidden="true">
-      <span><span class="swatch" style="background:#1B3A6B"></span> Intrinsic</span>
-      <span><span class="swatch" style="background:#2E7D5B"></span> Germane</span>
-      <span><span class="swatch" style="background:#CC2229"></span> Extraneous</span>
-    </div>
-
-    <div class="badge ok" id="loadBadge"><span class="pip" aria-hidden="true"></span><span id="loadBadgeText">Optimal Learning Zone</span></div>
-
-    <div class="callout" id="loadCallout" role="status" aria-live="polite">
-      <span class="tag">Select a segment</span>
-      <p style="margin:0">Click any segment of the meter to see what that load type means — and whose job it is to manage it.</p>
-    </div>
-
-    <h3>Section B · Who you are actually designing for</h3>
-
-    <div class="personas" id="personas">
-      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-1" data-persona>
-        <span class="share">~10–15%</span>
-        <h4>The Builders</h4>
-        <p class="brief">Technical tinkerers.</p>
-        <p class="detail" id="persona-1" hidden>Want raw config files, CLIs and architectural mechanics. They handle the missing 2% effortlessly — friction is their playground.</p>
-      </button>
-      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-2" data-persona>
-        <span class="share">~70%</span>
-        <h4>The Operators</h4>
-        <p class="brief">The vast majority.</p>
-        <p class="detail" id="persona-2" hidden>They don’t care how the engine works; they want clear levers, templates and safe guardrails to get their job done faster.</p>
-      </button>
-      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-3" data-persona>
-        <span class="share">~15–20%</span>
-        <h4>The Hesitants</h4>
-        <p class="brief">Risk-averse.</p>
-        <p class="detail" id="persona-3" hidden>Digital paralysis: worried about corrupting data or making a public mistake. They need reassurance and undo paths before they need features.</p>
-      </button>
-    </div>
-
-    <div class="rule-callout">
-      <strong>Design rule:</strong> when you force Operators and Hesitants into Builder-level friction — like manually balancing JSON commas in Notepad — cognitive rejection is guaranteed.
-    </div>
-  </section>
-
-  <!-- ══════════ PANEL 3 ══════════ -->
-  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
-    <h2>The Clarity Playbook</h2>
-    <p class="lead">Six practices that close the gap. Open each card for the concrete before/after move.</p>
-
-    <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="exploredCount">Explored: 0 / 6</span></div>
-
-    <div class="grid" id="playbook">
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-1">
-        <span class="kicker">01 · Zero-state</span>
-        <p class="face-title">State your “zero-state” assumptions</p>
-        <p class="face-body" id="flip-1" data-front>Before writing Step 1, list what must already be true on the learner’s screen, and define the jargon doing heavy lifting (instance, sync, environment variable).</p>
-        <p class="face-body" data-back hidden><span class="after">Do this:</span> add a 1-sentence “Before You Begin” banner at the top of every module, paired with a quick-reference glossary tooltip.</p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-2">
-        <span class="kicker">02 · Anchors</span>
-        <p class="face-title">Use concrete visual anchors</p>
-        <p class="face-body" id="flip-2" data-front>Novices don’t see system architecture; they see a cluttered UI. Always state <em>where it lives</em> and <em>what it looks like</em>.</p>
-        <p class="face-body" data-back hidden><span class="before">Before:</span> “Navigate to your user queue and update the task.”<span class="ba"><span class="after">After:</span> “Look at the top-right toolbar. Click the bell icon (Notifications), then the blue link labelled ‘Pending Approvals’.”</span></p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-3">
-        <span class="kicker">03 · The last 2%</span>
-        <p class="face-title">Define what “normal” looks like</p>
-        <p class="face-body" id="flip-3" data-front>Tell learners what success — and normal weirdness — looks like, so they don’t panic during silent or delayed states.</p>
-        <p class="face-body" data-back hidden><span class="after">After:</span> “Once submitted, the screen will go blank for 3–5 seconds before showing a green banner. This is normal.” Or: “If the terminal returns nothing, it worked.”</p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-4">
-        <span class="kicker">04 · Layers</span>
-        <p class="face-title">Separate the concept from the click-path</p>
-        <p class="face-body" id="flip-4" data-front>Keep training dual-layered and use worked examples before solo tasks. Put “why this works” in an optional dropdown; keep execution a clean numbered recipe.</p>
-        <p class="face-body" data-back hidden><span class="after">Structure:</span> 1) Go here → 2) Click or paste this exact thing → 3) Verify you see this result.</p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-5">
-        <span class="kicker">05 · Tripwires</span>
-        <p class="face-title">Eliminate bare-metal tooling traps</p>
-        <p class="face-body" id="flip-5" data-front>Automate or pave over OS-level tripwires, so learners spend brainpower on the lesson — not on Windows/Mac quirks.</p>
-        <p class="face-body" data-back hidden><span class="after">Do this:</span> use <code>%USERPROFILE%</code> or <code>$HOME</code> instead of hardcoded paths; remind learners to restart terminals after editing environment variables; ship sandboxes or config generators instead of raw JSON editing.</p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-
-      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-6">
-        <span class="kicker">06 · Blind spots</span>
-        <p class="face-title">Run the “Cold Reader” test</p>
-        <p class="face-body" id="flip-6" data-front>Your expert brain cannot spot your own blind spots. Have one non-technical peer walk through your draft silently, with zero coaching.</p>
-        <p class="face-body" data-back hidden><strong>Watch for:</strong> every moment they pause, squint, or ask “wait, where is that?” Each pause is an invisible 2% gap to patch.</p>
-        <span class="hint" aria-hidden="true">Click to flip</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ══════════ PANEL 4 ══════════ -->
-  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
-    <h2>Balancing Accountability</h2>
-    <p class="lead">Aim for 95% clarity — “unblocking independence” — not 100% spoon-feeding. Your job is to remove the invisible trenches from the road; the learner’s job is to drive the car, and to use a diagnostic loop when they hit a bump.</p>
-
-    <h3>The 3-point rubric · pre-flight checklist</h3>
-    <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="checkCount">0 / 7 checks completed</span></div>
-
-    <div class="stage">
-      <p class="stage-title"><span class="n" aria-hidden="true">1</span> Verify state &amp; environment — the basics</p>
-      <label class="check"><input type="checkbox" data-check data-label="I saved the file"><span>I saved the file (<kbd>Ctrl + S</kbd> / <kbd>Cmd + S</kbd>).</span></label>
-      <label class="check"><input type="checkbox" data-check data-label="I restarted my terminal or app after changing a config or environment variable"><span>I restarted my terminal or app after changing a config or environment variable.</span></label>
-      <label class="check"><input type="checkbox" data-check data-label="I am running the command from the correct folder"><span>I am running the command from the correct folder.</span></label>
-    </div>
-
-    <div class="stage">
-      <p class="stage-title"><span class="n" aria-hidden="true">2</span> Inspect syntax &amp; mechanics — the details</p>
-      <label class="check"><input type="checkbox" data-check data-label="I compared my text side-by-side with the worked example"><span>I compared my text side-by-side with the worked example.</span></label>
-      <label class="check"><input type="checkbox" data-check data-label="All brackets, braces and quotes are properly paired"><span>All brackets, braces and quotes (<code>{ }</code>, <code>[ ]</code>, <code>" "</code>) are properly paired.</span></label>
-      <label class="check"><input type="checkbox" data-check data-label="I checked for a missing or accidental extra comma"><span>I checked for a missing or accidental extra comma.</span></label>
-    </div>
-
-    <div class="stage">
-      <p class="stage-title"><span class="n" aria-hidden="true">3</span> Read &amp; articulate — ownership</p>
-      <label class="check"><input type="checkbox" data-check data-label="I read the actual error text for a line number or missing file name"><span>I read the actual error text for a line number or missing file name.</span></label>
-    </div>
-
-    <div class="ticket is-locked" id="ticket">
-      <h3>Generate support request</h3>
-      <p class="lock-note" id="lockNote">Complete all 7 checks to unlock. A good request is the difference between one reply and five.</p>
-
-      <div class="field">
-        <label for="f-step">Exact step or command I ran</label>
-        <input type="text" id="f-step" placeholder="e.g. npm run build" disabled>
-      </div>
-      <div class="field">
-        <label for="f-error">Exact error message</label>
-        <textarea id="f-error" placeholder="Paste the full error, including the line number" disabled></textarea>
-      </div>
-      <div class="field">
-        <label for="f-checked">What I already checked</label>
-        <textarea id="f-checked" disabled></textarea>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn primary" id="copyBtn" disabled>Copy formatted help ticket</button>
-        <button type="button" class="btn ghost" id="resetBtn">Reset checklist</button>
-        <span class="copied" id="copiedMsg" role="status" aria-live="polite">Copied!</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="footnav">
-    <button type="button" class="btn ghost" id="prevBtn">← Previous</button>
-    <span class="step" id="stepLabel">Section 1 of 4</span>
-    <button type="button" class="btn primary" id="nextBtn">Next →</button>
   </div>
+
+  <!-- FOOTER NAV (compact, sticky) -->
+  <div class="footnav">
+    <button type="button" class="btn ghost" id="prevBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 19l-7-7 7-7"/></svg>
+      Previous
+    </button>
+    <span class="step" id="stepLabel">Section 1 of 4</span>
+    <button type="button" class="btn primary" id="nextBtn">
+      Next
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
 </div>
 
 <script>
@@ -911,14 +1127,12 @@ body {
     var root = document.getElementById('custom-container-gap');
     if (!root) return;
 
-    /* ── Completion reporting (Rise reads this from global scope) ── */
     window.gapReportCompletion = function(){
       try { window.parent.postMessage({ type: 'complete' }, '*'); }
       catch (e) { console.error('[gap] postMessage failed', e); }
     };
 
-    /* ── State ── */
-    var TOTAL_UNITS = 9;           // 4 tabs visited + 5 interaction milestones
+    var TOTAL_UNITS = 9;
     var state = {
       current: 1,
       visited: { 1: true },
@@ -935,7 +1149,6 @@ body {
     var prevBtn   = root.querySelector('#prevBtn');
     var nextBtn   = root.querySelector('#nextBtn');
 
-    /* ── Progress ── */
     function doneUnits(){
       var n = 0;
       for (var k in state.visited) if (state.visited[k]) n++;
@@ -961,7 +1174,6 @@ body {
       updateProgress();
     }
 
-    /* ── Tabs ── */
     function selectTab(n, focus){
       n = Math.max(1, Math.min(4, n));
       state.current = n;
@@ -1005,7 +1217,6 @@ body {
     prevBtn.addEventListener('click', function(){ selectTab(state.current - 1, false); });
     nextBtn.addEventListener('click', function(){ selectTab(state.current + 1, false); });
 
-    /* ── Tab 1: view toggle ── */
     var viewGroup = root.querySelector('[data-view]').parentNode;
     viewGroup.addEventListener('click', function(e){
       var btn = e.target.closest ? e.target.closest('[data-view]') : null;
@@ -1019,7 +1230,6 @@ body {
       mark('viewToggle');
     });
 
-    /* ── Generic accordion cards (delegated) ── */
     root.addEventListener('click', function(e){
       var head = e.target.closest ? e.target.closest('[data-card]') : null;
       if (!head) return;
@@ -1029,16 +1239,15 @@ body {
       if (body) body.hidden = open;
     });
 
-    /* ── Tab 2A: load meter ── */
     var LOAD = {
       low:  { intrinsic: 35, germane: 55, extraneous: 10, badge: 'Optimal Learning Zone', kind: 'ok' },
       high: { intrinsic: 35, germane: 0,  extraneous: 65, badge: 'Working Memory Overflow — Learner Freeze', kind: 'warn' }
     };
 
     var COPY = {
-      intrinsic: '<span class="tag">Intrinsic load · the core concept</span><p style="margin:0">The natural difficulty of the new tech skill itself — for example how an API or a prompt actually works. It cannot be removed, only paced.</p>',
-      germane:   '<span class="tag">Germane load · productive struggle — the learner’s job</span><p style="margin:0">The effort spent connecting dots and building new mental models. You <strong>want</strong> learners to wrestle here; this is where learning happens.</p>',
-      extraneous:'<span class="tag">Extraneous load · unproductive friction — the designer’s job to kill</span><p style="margin:0">Wasted mental effort caused by unclear instructions, messy slides, hidden file extensions or OS quirks. When extraneous friction eats the bucket, 0% is left for actual learning.</p>'
+      intrinsic: '<span class="tag">Intrinsic load \u00b7 the core concept</span><p style="margin:0">The natural difficulty of the new tech skill itself \u2014 for example how an API or a prompt actually works. It cannot be removed, only paced.</p>',
+      germane:   '<span class="tag">Germane load \u00b7 productive struggle \u2014 the learner\'s job</span><p style="margin:0">The effort spent connecting dots and building new mental models. You <strong>want</strong> learners to wrestle here; this is where learning happens.</p>',
+      extraneous:'<span class="tag">Extraneous load \u00b7 unproductive friction \u2014 the designer\'s job to kill</span><p style="margin:0">Wasted mental effort caused by unclear instructions, messy slides, hidden file extensions or OS quirks. When extraneous friction eats the bucket, 0% is left for actual learning.</p>'
     };
 
     var segs = {
@@ -1095,7 +1304,6 @@ body {
       mark('loadSegment');
     });
 
-    /* ── Tab 2B: personas (accordion, one open at a time) ── */
     var personaWrap = root.querySelector('#personas');
     personaWrap.addEventListener('click', function(e){
       var card = e.target.closest ? e.target.closest('[data-persona]') : null;
@@ -1116,7 +1324,6 @@ body {
       mark('persona');
     });
 
-    /* ── Tab 3: flip cards ── */
     var playbook   = root.querySelector('#playbook');
     var exploredEl = root.querySelector('#exploredCount');
     var explored   = {};
@@ -1140,7 +1347,6 @@ body {
       }
     });
 
-    /* ── Tab 4: checklist + ticket ── */
     var checks      = Array.prototype.slice.call(root.querySelectorAll('[data-check]'));
     var checkCount  = root.querySelector('#checkCount');
     var ticket      = root.querySelector('#ticket');
@@ -1228,7 +1434,6 @@ body {
       }
     });
 
-    /* ── Init ── */
     renderLoad();
     syncChecklist();
     selectTab(1, false);
