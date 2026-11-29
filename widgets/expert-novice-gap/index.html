@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridging the Expert–Novice Gap in Tech Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── Scoped reset ─────────────────────────────────────────────── */
+#custom-container-gap,
+#custom-container-gap * { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 40px 0;
+  background-color: transparent;
+}
+
+#custom-container-gap {
+  --navy: #1B3A6B;
+  --red: #CC2229;
+  --surface: #F4F7FA;
+  --ink: #0F2347;
+  --line: rgba(15, 35, 71, 0.16);
+  --soft: rgba(15, 35, 71, 0.06);
+  --ok: #137333;
+  --ok-bg: #E6F4EA;
+  --warn: #CC2229;
+  --warn-bg: #FFF5F5;
+
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--surface);
+  color: var(--ink);
+  max-width: 800px;
+  width: calc(100% - 32px);
+  margin: 24px auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 0 0 4px 0;
+  overflow: hidden;
+  line-height: 1.55;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 768px) {
+  #custom-container-gap { width: calc(100% - 24px); margin: 12px auto; font-size: 14.5px; }
+  #custom-container-gap .pad { padding: 20px 16px 4px 16px; }
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+#custom-container-gap .pad { padding: 28px 32px 4px 32px; }
+
+#custom-container-gap .eyebrow {
+  margin: 0 0 8px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+#custom-container-gap h1 {
+  margin: 0 0 10px 0;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+#custom-container-gap .standfirst {
+  margin: 0 0 18px 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(15, 35, 71, 0.82);
+  max-width: 62ch;
+}
+
+/* Progress */
+#custom-container-gap .prog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 4px 0;
+}
+
+#custom-container-gap .prog-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  background: var(--soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#custom-container-gap .prog-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--navy), var(--red));
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(.22,.61,.36,1);
+}
+
+#custom-container-gap .prog-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 84px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+#custom-container-gap .tabbar {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 16px 32px 0 32px;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+#custom-container-gap .tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: rgba(15, 35, 71, 0.66);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+#custom-container-gap .tab .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#custom-container-gap .tab:hover { background: var(--soft); color: var(--navy); }
+
+#custom-container-gap .tab[aria-selected="true"] {
+  background: #FFFFFF;
+  color: var(--navy);
+  border-color: var(--line);
+  box-shadow: 0 -2px 0 var(--red) inset;
+}
+
+#custom-container-gap .tab[aria-selected="true"] .num { background: var(--navy); color: #FFFFFF; }
+#custom-container-gap .tab .dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--ok); opacity: 0; transition: opacity .25s ease;
+}
+#custom-container-gap .tab.is-visited .dot { opacity: 1; }
+
+/* ── Panels ───────────────────────────────────────────────────── */
+#custom-container-gap .panel { padding: 26px 32px 8px 32px; outline: none; }
+#custom-container-gap .panel[hidden] { display: none; }
+#custom-container-gap .panel:focus-visible { box-shadow: none; }
+
+#custom-container-gap .panel h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+#custom-container-gap .panel h3 {
+  margin: 26px 0 12px 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+#custom-container-gap .panel h3:first-of-type { margin-top: 20px; }
+
+#custom-container-gap .lead {
+  margin: 0 0 20px 0;
+  color: rgba(15, 35, 71, 0.82);
+  max-width: 66ch;
+}
+
+#custom-container-gap .lead em { font-style: normal; font-weight: 700; color: var(--navy); }
+
+/* ── Shared card shell ────────────────────────────────────────── */
+#custom-container-gap .card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#custom-container-gap .card:hover { border-color: rgba(15, 35, 71, 0.34); }
+#custom-container-gap .card:focus-within { box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.14); }
+
+#custom-container-gap .card-head {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+#custom-container-gap .card-head:hover { background: var(--surface); }
+#custom-container-gap .card-head .chev {
+  margin-left: auto;
+  flex: none;
+  width: 18px; height: 18px;
+  transition: transform .25s ease;
+  color: var(--red);
+}
+#custom-container-gap .card-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+#custom-container-gap .card-head .idx {
+  flex: none;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#custom-container-gap .card-body {
+  padding: 0 16px 16px 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+  padding-top: 14px;
+}
+
+#custom-container-gap .lens + .lens { margin-top: 12px; }
+
+#custom-container-gap .lens {
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: rgba(15, 35, 71, 0.9);
+}
+
+#custom-container-gap .lens h4 {
+  margin: 0 0 5px 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+#custom-container-gap .lens p { margin: 0; }
+
+#custom-container-gap .lens.expert { background: rgba(27, 58, 107, 0.07); }
+#custom-container-gap .lens.expert h4 { color: var(--navy); }
+#custom-container-gap .lens.novice { background: rgba(204, 34, 41, 0.06); }
+#custom-container-gap .lens.novice h4 { color: var(--red); }
+
+/* View-mode switching for Tab 1 */
+#custom-container-gap.mode-expert .lens.novice { display: none; }
+#custom-container-gap.mode-novice .lens.expert { display: none; }
+
+/* ── Segmented control ────────────────────────────────────────── */
+#custom-container-gap .segment {
+  display: inline-flex;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  margin: 0 0 18px 0;
+  flex-wrap: wrap;
+}
+
+#custom-container-gap .segment button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(15, 35, 71, 0.7);
+  padding: 7px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+#custom-container-gap .segment button:hover { color: var(--navy); }
+
+#custom-container-gap .segment button[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--navy);
+  box-shadow: 0 1px 3px rgba(15, 35, 71, 0.16);
+}
+
+/* ── Working-memory meter ─────────────────────────────────────── */
+#custom-container-gap .meter-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(15, 35, 71, 0.75);
+}
+
+#custom-container-gap .meter-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#custom-container-gap .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+#custom-container-gap .meter {
+  display: flex;
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+}
+
+#custom-container-gap .seg {
+  appearance: none;
+  border: none;
+  height: 100%;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width .5s cubic-bezier(.22,.61,.36,1), filter .2s ease, opacity .2s ease;
+  padding: 0 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#custom-container-gap .seg:hover { filter: brightness(1.08); }
+#custom-container-gap .seg[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 4px rgba(15,35,71,.55); }
+#custom-container-gap .seg.intrinsic { background: var(--navy); }
+#custom-container-gap .seg.germane { background: #2E7D5B; }
+#custom-container-gap .seg.extraneous { background: var(--red); }
+#custom-container-gap .seg.is-zero { background: repeating-linear-gradient(45deg, #C9D2DE, #C9D2DE 6px, #DCE3EC 6px, #DCE3EC 12px); color: var(--ink); }
+
+#custom-container-gap .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+#custom-container-gap .badge.ok { background: var(--ok-bg); color: var(--ok); }
+#custom-container-gap .badge.warn { background: var(--warn-bg); color: var(--warn); }
+#custom-container-gap .badge .pip { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+
+#custom-container-gap .callout {
+  margin: 16px 0 0 0;
+  padding: 15px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy);
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(15, 35, 71, 0.9);
+  transition: border-left-color .25s ease;
+}
+
+#custom-container-gap .callout strong { color: var(--navy); }
+#custom-container-gap .callout .tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ── Persona cards ────────────────────────────────────────────── */
+#custom-container-gap .personas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { #custom-container-gap .personas { grid-template-columns: 1fr; } }
+
+#custom-container-gap .persona {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  color: var(--ink);
+}
+
+#custom-container-gap .persona:hover { border-color: var(--navy); transform: translateY(-1px); }
+
+#custom-container-gap .persona[aria-expanded="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(204, 34, 41, 0.1);
+}
+
+#custom-container-gap .persona .share { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+#custom-container-gap .persona h4 { margin: 4px 0 6px 0; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+#custom-container-gap .persona .brief { margin: 0; font-size: 13px; color: rgba(15, 35, 71, 0.78); }
+#custom-container-gap .persona .detail { margin: 10px 0 0 0; font-size: 13px; color: rgba(15, 35, 71, 0.9); border-top: 1px dashed var(--line); padding-top: 10px; }
+#custom-container-gap .persona .detail[hidden] { display: none; }
+
+#custom-container-gap .rule-callout {
+  margin: 16px 0 0 0;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(27,58,107,.06), rgba(27,58,107,.02));
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  color: rgba(15, 35, 71, 0.92);
+}
+#custom-container-gap .rule-callout strong { color: var(--navy); }
+
+/* ── Playbook grid ────────────────────────────────────────────── */
+#custom-container-gap .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 640px) { #custom-container-gap .grid { grid-template-columns: 1fr; } }
+
+#custom-container-gap .flip {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 15px;
+  cursor: pointer;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  position: relative;
+}
+
+#custom-container-gap .flip:hover { border-color: var(--navy); transform: translateY(-1px); }
+#custom-container-gap .flip[aria-expanded="true"] { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,58,107,.1); }
+#custom-container-gap .flip[aria-expanded="true"]::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--red); border-radius: 9px 0 0 9px;
+}
+
+#custom-container-gap .flip .kicker {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 7px;
+}
+#custom-container-gap .flip .face-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 0 0 8px 0; line-height: 1.25; }
+#custom-container-gap .flip .face-body { margin: 0; font-size: 13px; color: rgba(15, 35, 71, 0.85); }
+#custom-container-gap .flip .face-body[hidden] { display: none; }
+#custom-container-gap .flip .hint {
+  margin-top: auto; padding-top: 10px; font-size: 11px; font-weight: 700;
+  color: rgba(15, 35, 71, 0.55); display: flex; align-items: center; gap: 5px;
+}
+#custom-container-gap .flip .ba { display: block; margin-top: 7px; }
+#custom-container-gap .flip .before { color: #9B1C22; font-weight: 700; }
+#custom-container-gap .flip .after { color: var(--ok); font-weight: 700; }
+
+#custom-container-gap .counter {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+  color: var(--navy); background: var(--soft);
+  padding: 6px 12px; border-radius: 999px; margin: 0 0 14px 0;
+}
+
+/* ── Checklist ────────────────────────────────────────────────── */
+#custom-container-gap .stage {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 4px 16px 10px 16px;
+  margin-bottom: 10px;
+}
+
+#custom-container-gap .stage-title {
+  display: flex; align-items: center; gap: 9px;
+  margin: 12px 0 8px 0; font-size: 12px; font-weight: 800;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--navy);
+}
+#custom-container-gap .stage-title .n {
+  width: 18px; height: 18px; border-radius: 5px; background: var(--navy); color: #fff;
+  font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+#custom-container-gap .check {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0; border-top: 1px solid var(--soft);
+  font-size: 14px; color: rgba(15, 35, 71, 0.9); cursor: pointer;
+}
+
+#custom-container-gap .check input {
+  appearance: none; -webkit-appearance: none;
+  width: 19px; height: 19px; flex: none; margin: 1px 0 0 0;
+  border: 1.5px solid rgba(15, 35, 71, 0.4); border-radius: 5px;
+  background: #FFFFFF; cursor: pointer; position: relative;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+#custom-container-gap .check input:checked { background: var(--navy); border-color: var(--navy); }
+#custom-container-gap .check input:checked::after {
+  content: ''; position: absolute; left: 5.5px; top: 2px;
+  width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#custom-container-gap .check input:focus-visible { outline: 3px solid rgba(204,34,41,.4); outline-offset: 2px; }
+#custom-container-gap .check input:checked + span { color: rgba(15, 35, 71, 0.55); text-decoration: line-through; text-decoration-color: rgba(15,35,71,.3); }
+
+/* ── Support panel ────────────────────────────────────────────── */
+#custom-container-gap .ticket {
+  margin-top: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  padding: 16px;
+  background: #FFFFFF;
+  transition: border-color .3s ease, opacity .3s ease;
+}
+#custom-container-gap .ticket.is-locked { opacity: 0.55; border-style: dashed; }
+#custom-container-gap .ticket.is-unlocked { border-style: solid; border-color: var(--ok); }
+#custom-container-gap .ticket h3 { margin: 0 0 4px 0; }
+#custom-container-gap .ticket .lock-note { margin: 0 0 14px 0; font-size: 13px; color: rgba(15, 35, 71, 0.7); }
+
+#custom-container-gap .field { margin-bottom: 12px; }
+#custom-container-gap .field label { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 5px; letter-spacing: .02em; }
+#custom-container-gap .field input,
+#custom-container-gap .field textarea {
+  width: 100%; font-family: inherit; font-size: 13.5px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px;
+  background: var(--surface); transition: border-color .2s ease, background-color .2s ease;
+}
+#custom-container-gap .field textarea { resize: vertical; min-height: 62px; }
+#custom-container-gap .field input:focus,
+#custom-container-gap .field textarea:focus { outline: none; border-color: var(--navy); background: #FFFFFF; }
+#custom-container-gap .field input:disabled,
+#custom-container-gap .field textarea:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+#custom-container-gap .btn {
+  appearance: none; font-family: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 10px 18px; border-radius: 7px; border: 1px solid transparent;
+  cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
+}
+#custom-container-gap .btn.primary { background: var(--navy); color: #FFFFFF; }
+#custom-container-gap .btn.primary:hover:not(:disabled) { background: var(--red); }
+#custom-container-gap .btn.ghost { background: transparent; color: var(--navy); border-color: var(--line); }
+#custom-container-gap .btn.ghost:hover:not(:disabled) { border-color: var(--navy); background: var(--soft); }
+#custom-container-gap .btn:disabled { opacity: .45; cursor: not-allowed; }
+#custom-container-gap .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+
+#custom-container-gap .copied {
+  font-size: 12.5px; font-weight: 800; color: var(--ok);
+  opacity: 0; transition: opacity .25s ease; margin-left: 4px;
+}
+#custom-container-gap .copied.on { opacity: 1; }
+
+/* ── Footer nav ───────────────────────────────────────────────── */
+#custom-container-gap .footnav {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 32px 24px 32px; border-top: 1px solid var(--line); margin-top: 22px;
+}
+@media (max-width: 768px) { #custom-container-gap .footnav { padding: 16px 16px 20px 16px; } }
+#custom-container-gap .footnav .step { font-size: 12px; font-weight: 700; color: rgba(15, 35, 71, 0.6); font-variant-numeric: tabular-nums; }
+
+/* ── Focus & motion ───────────────────────────────────────────── */
+#custom-container-gap button:focus-visible,
+#custom-container-gap input:focus-visible,
+#custom-container-gap textarea:focus-visible {
+  outline: 3px solid rgba(204, 34, 41, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #custom-container-gap *,
+  #custom-container-gap *::before,
+  #custom-container-gap *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+#custom-container-gap .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+</style>
+</head>
+<body>
+<div id="custom-container-gap" role="region" aria-label="Bridging the Expert–Novice Gap in Tech Training">
+
+  <div class="pad">
+    <p class="eyebrow">Instructional design · cognitive load</p>
+    <h1>Bridging the Expert–Novice Gap in Tech Training</h1>
+    <p class="standfirst">Four sections, one idea: the gap between an expert and a novice is not intelligence. It is mental architecture — and it can be designed for.</p>
+
+    <div class="prog">
+      <div class="prog-track" id="progTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Module progress">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+      <span class="prog-num" id="progNum">0% explored</span>
+    </div>
+  </div>
+
+  <nav class="tabbar" role="tablist" aria-label="Module sections">
+    <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0" data-tab="1">
+      <span class="num" aria-hidden="true">1</span> The Brain Gap <span class="dot" aria-hidden="true"></span>
+    </button>
+    <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1" data-tab="2">
+      <span class="num" aria-hidden="true">2</span> Why Learners Freeze <span class="dot" aria-hidden="true"></span>
+    </button>
+    <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1" data-tab="3">
+      <span class="num" aria-hidden="true">3</span> Clarity Playbook <span class="dot" aria-hidden="true"></span>
+    </button>
+    <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1" data-tab="4">
+      <span class="num" aria-hidden="true">4</span> Accountability <span class="dot" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <!-- ══════════ PANEL 1 ══════════ -->
+  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+    <h2>The Brain Gap</h2>
+    <p class="lead">Learning technology isn’t about raw intelligence; it is about <em>mental architecture</em>. Experts and novices look at the exact same screen and literally process two different realities.</p>
+
+    <div class="segment" role="group" aria-label="Choose which lens to view the five dimensions through">
+      <button type="button" data-view="side" aria-pressed="true">Side-by-Side</button>
+      <button type="button" data-view="expert" aria-pressed="false">Expert Brain</button>
+      <button type="button" data-view="novice" aria-pressed="false">Novice Brain</button>
+    </div>
+
+    <div id="dims">
+      <div class="card">
+        <button class="card-head" aria-expanded="false" aria-controls="dim-1" data-card>
+          <span class="idx" aria-hidden="true">1</span>
+          <span>Working Memory (Chunking)</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="card-body" id="dim-1" hidden>
+          <div class="lens expert"><h4>Expert</h4><p>Sees a file path, command, or JSON block as <strong>1 single pattern</strong> (a chunk), leaving plenty of mental RAM free.</p></div>
+          <div class="lens novice"><h4>Novice</h4><p>Sees every slash, bracket, quote and command as a <strong>separate item</strong>. Working memory (~4–7 items) overflows instantly, causing a freeze.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-head" aria-expanded="false" aria-controls="dim-2" data-card>
+          <span class="idx" aria-hidden="true">2</span>
+          <span>Navigation Style</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="card-body" id="dim-2" hidden>
+          <div class="lens expert"><h4>Expert</h4><p>Uses a <strong>spatial mental map</strong> — interconnected nodes, logic flows, cause and effect. Can improvise a detour without losing the thread.</p></div>
+          <div class="lens novice"><h4>Novice</h4><p>Relies on a <strong>linear recipe</strong> (Step 1 → Step 2 → Step 3). Needs a solid rail to hold onto; a detour reads as failure.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-head" aria-expanded="false" aria-controls="dim-3" data-card>
+          <span class="idx" aria-hidden="true">3</span>
+          <span>Starting Point</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="card-body" id="dim-3" hidden>
+          <div class="lens expert"><h4>Expert</h4><p>Suffers the <strong>Curse of Knowledge</strong>: steps 1–3 are automated like breathing, so they unconsciously start explaining at step 4.</p></div>
+          <div class="lens novice"><h4>Novice</h4><p>Steps 1–3 are exactly where the floor drops out. Unstated basics create <strong>immediate disorientation</strong>.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-head" aria-expanded="false" aria-controls="dim-4" data-card>
+          <span class="idx" aria-hidden="true">4</span>
+          <span>Ambiguity — The 2% Trap</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="card-body" id="dim-4" hidden>
+          <div class="lens expert"><h4>Expert</h4><p>Sees 98% clarity as a fun <strong>2% sandbox</strong> to test, probe and solve using error logs and undo states.</p></div>
+          <div class="lens novice"><h4>Novice</h4><p>Sees 98% clarity as <strong>100% doubt</strong>. That missing 2% triggers fear of breaking the system or looking incompetent.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="card-head" aria-expanded="false" aria-controls="dim-5" data-card>
+          <span class="idx" aria-hidden="true">5</span>
+          <span>What Helps Them Learn — Expertise Reversal</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="card-body" id="dim-5" hidden>
+          <div class="lens expert"><h4>Expert</h4><p>Thrives on <strong>open-ended exploration</strong> and big-picture goals; rigid step-by-step rules slow them down.</p></div>
+          <div class="lens novice"><h4>Novice</h4><p>Thrives on <strong>explicit, step-by-step worked examples</strong>; open-ended “figure it out” tasks cause cognitive collapse.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PANEL 2 ══════════ -->
+  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+    <h2>Why Learners Freeze</h2>
+    <p class="lead">Cognitive load is a budget, not a moral quality. When friction eats the budget, nothing is left for learning — no matter how motivated the learner is.</p>
+
+    <h3>Section A · Working memory budget</h3>
+
+    <div class="segment" role="group" aria-label="Choose a training design state">
+      <button type="button" data-friction="low" aria-pressed="true">Clean Training (Low Friction)</button>
+      <button type="button" data-friction="high" aria-pressed="false">Bare-Metal Training (High Friction)</button>
+    </div>
+
+    <div class="meter" id="meter" role="group" aria-label="Working memory allocation across three load types">
+      <button type="button" class="seg intrinsic" id="segIntrinsic" aria-pressed="false" style="width:35%" title="Intrinsic load">Intrinsic 35%</button>
+      <button type="button" class="seg germane" id="segGermane" aria-pressed="false" style="width:55%" title="Germane load">Germane 55%</button>
+      <button type="button" class="seg extraneous" id="segExtraneous" aria-pressed="false" style="width:10%" title="Extraneous load">Extraneous 10%</button>
+    </div>
+
+    <div class="meter-legend" aria-hidden="true">
+      <span><span class="swatch" style="background:#1B3A6B"></span> Intrinsic</span>
+      <span><span class="swatch" style="background:#2E7D5B"></span> Germane</span>
+      <span><span class="swatch" style="background:#CC2229"></span> Extraneous</span>
+    </div>
+
+    <div class="badge ok" id="loadBadge"><span class="pip" aria-hidden="true"></span><span id="loadBadgeText">Optimal Learning Zone</span></div>
+
+    <div class="callout" id="loadCallout" role="status" aria-live="polite">
+      <span class="tag">Select a segment</span>
+      <p style="margin:0">Click any segment of the meter to see what that load type means — and whose job it is to manage it.</p>
+    </div>
+
+    <h3>Section B · Who you are actually designing for</h3>
+
+    <div class="personas" id="personas">
+      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-1" data-persona>
+        <span class="share">~10–15%</span>
+        <h4>The Builders</h4>
+        <p class="brief">Technical tinkerers.</p>
+        <p class="detail" id="persona-1" hidden>Want raw config files, CLIs and architectural mechanics. They handle the missing 2% effortlessly — friction is their playground.</p>
+      </button>
+      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-2" data-persona>
+        <span class="share">~70%</span>
+        <h4>The Operators</h4>
+        <p class="brief">The vast majority.</p>
+        <p class="detail" id="persona-2" hidden>They don’t care how the engine works; they want clear levers, templates and safe guardrails to get their job done faster.</p>
+      </button>
+      <button type="button" class="persona" aria-expanded="false" aria-controls="persona-3" data-persona>
+        <span class="share">~15–20%</span>
+        <h4>The Hesitants</h4>
+        <p class="brief">Risk-averse.</p>
+        <p class="detail" id="persona-3" hidden>Digital paralysis: worried about corrupting data or making a public mistake. They need reassurance and undo paths before they need features.</p>
+      </button>
+    </div>
+
+    <div class="rule-callout">
+      <strong>Design rule:</strong> when you force Operators and Hesitants into Builder-level friction — like manually balancing JSON commas in Notepad — cognitive rejection is guaranteed.
+    </div>
+  </section>
+
+  <!-- ══════════ PANEL 3 ══════════ -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+    <h2>The Clarity Playbook</h2>
+    <p class="lead">Six practices that close the gap. Open each card for the concrete before/after move.</p>
+
+    <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="exploredCount">Explored: 0 / 6</span></div>
+
+    <div class="grid" id="playbook">
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-1">
+        <span class="kicker">01 · Zero-state</span>
+        <p class="face-title">State your “zero-state” assumptions</p>
+        <p class="face-body" id="flip-1" data-front>Before writing Step 1, list what must already be true on the learner’s screen, and define the jargon doing heavy lifting (instance, sync, environment variable).</p>
+        <p class="face-body" data-back hidden><span class="after">Do this:</span> add a 1-sentence “Before You Begin” banner at the top of every module, paired with a quick-reference glossary tooltip.</p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-2">
+        <span class="kicker">02 · Anchors</span>
+        <p class="face-title">Use concrete visual anchors</p>
+        <p class="face-body" id="flip-2" data-front>Novices don’t see system architecture; they see a cluttered UI. Always state <em>where it lives</em> and <em>what it looks like</em>.</p>
+        <p class="face-body" data-back hidden><span class="before">Before:</span> “Navigate to your user queue and update the task.”<span class="ba"><span class="after">After:</span> “Look at the top-right toolbar. Click the bell icon (Notifications), then the blue link labelled ‘Pending Approvals’.”</span></p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-3">
+        <span class="kicker">03 · The last 2%</span>
+        <p class="face-title">Define what “normal” looks like</p>
+        <p class="face-body" id="flip-3" data-front>Tell learners what success — and normal weirdness — looks like, so they don’t panic during silent or delayed states.</p>
+        <p class="face-body" data-back hidden><span class="after">After:</span> “Once submitted, the screen will go blank for 3–5 seconds before showing a green banner. This is normal.” Or: “If the terminal returns nothing, it worked.”</p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-4">
+        <span class="kicker">04 · Layers</span>
+        <p class="face-title">Separate the concept from the click-path</p>
+        <p class="face-body" id="flip-4" data-front>Keep training dual-layered and use worked examples before solo tasks. Put “why this works” in an optional dropdown; keep execution a clean numbered recipe.</p>
+        <p class="face-body" data-back hidden><span class="after">Structure:</span> 1) Go here → 2) Click or paste this exact thing → 3) Verify you see this result.</p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-5">
+        <span class="kicker">05 · Tripwires</span>
+        <p class="face-title">Eliminate bare-metal tooling traps</p>
+        <p class="face-body" id="flip-5" data-front>Automate or pave over OS-level tripwires, so learners spend brainpower on the lesson — not on Windows/Mac quirks.</p>
+        <p class="face-body" data-back hidden><span class="after">Do this:</span> use <code>%USERPROFILE%</code> or <code>$HOME</code> instead of hardcoded paths; remind learners to restart terminals after editing environment variables; ship sandboxes or config generators instead of raw JSON editing.</p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+
+      <button type="button" class="flip" data-flip aria-expanded="false" aria-controls="flip-6">
+        <span class="kicker">06 · Blind spots</span>
+        <p class="face-title">Run the “Cold Reader” test</p>
+        <p class="face-body" id="flip-6" data-front>Your expert brain cannot spot your own blind spots. Have one non-technical peer walk through your draft silently, with zero coaching.</p>
+        <p class="face-body" data-back hidden><strong>Watch for:</strong> every moment they pause, squint, or ask “wait, where is that?” Each pause is an invisible 2% gap to patch.</p>
+        <span class="hint" aria-hidden="true">Click to flip</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════ PANEL 4 ══════════ -->
+  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+    <h2>Balancing Accountability</h2>
+    <p class="lead">Aim for 95% clarity — “unblocking independence” — not 100% spoon-feeding. Your job is to remove the invisible trenches from the road; the learner’s job is to drive the car, and to use a diagnostic loop when they hit a bump.</p>
+
+    <h3>The 3-point rubric · pre-flight checklist</h3>
+    <div class="counter" role="status" aria-live="polite"><span aria-hidden="true">◆</span> <span id="checkCount">0 / 7 checks completed</span></div>
+
+    <div class="stage">
+      <p class="stage-title"><span class="n" aria-hidden="true">1</span> Verify state &amp; environment — the basics</p>
+      <label class="check"><input type="checkbox" data-check data-label="I saved the file"><span>I saved the file (<kbd>Ctrl + S</kbd> / <kbd>Cmd + S</kbd>).</span></label>
+      <label class="check"><input type="checkbox" data-check data-label="I restarted my terminal or app after changing a config or environment variable"><span>I restarted my terminal or app after changing a config or environment variable.</span></label>
+      <label class="check"><input type="checkbox" data-check data-label="I am running the command from the correct folder"><span>I am running the command from the correct folder.</span></label>
+    </div>
+
+    <div class="stage">
+      <p class="stage-title"><span class="n" aria-hidden="true">2</span> Inspect syntax &amp; mechanics — the details</p>
+      <label class="check"><input type="checkbox" data-check data-label="I compared my text side-by-side with the worked example"><span>I compared my text side-by-side with the worked example.</span></label>
+      <label class="check"><input type="checkbox" data-check data-label="All brackets, braces and quotes are properly paired"><span>All brackets, braces and quotes (<code>{ }</code>, <code>[ ]</code>, <code>" "</code>) are properly paired.</span></label>
+      <label class="check"><input type="checkbox" data-check data-label="I checked for a missing or accidental extra comma"><span>I checked for a missing or accidental extra comma.</span></label>
+    </div>
+
+    <div class="stage">
+      <p class="stage-title"><span class="n" aria-hidden="true">3</span> Read &amp; articulate — ownership</p>
+      <label class="check"><input type="checkbox" data-check data-label="I read the actual error text for a line number or missing file name"><span>I read the actual error text for a line number or missing file name.</span></label>
+    </div>
+
+    <div class="ticket is-locked" id="ticket">
+      <h3>Generate support request</h3>
+      <p class="lock-note" id="lockNote">Complete all 7 checks to unlock. A good request is the difference between one reply and five.</p>
+
+      <div class="field">
+        <label for="f-step">Exact step or command I ran</label>
+        <input type="text" id="f-step" placeholder="e.g. npm run build" disabled>
+      </div>
+      <div class="field">
+        <label for="f-error">Exact error message</label>
+        <textarea id="f-error" placeholder="Paste the full error, including the line number" disabled></textarea>
+      </div>
+      <div class="field">
+        <label for="f-checked">What I already checked</label>
+        <textarea id="f-checked" disabled></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="copyBtn" disabled>Copy formatted help ticket</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset checklist</button>
+        <span class="copied" id="copiedMsg" role="status" aria-live="polite">Copied!</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="footnav">
+    <button type="button" class="btn ghost" id="prevBtn">← Previous</button>
+    <span class="step" id="stepLabel">Section 1 of 4</span>
+    <button type="button" class="btn primary" id="nextBtn">Next →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  try {
+    var root = document.getElementById('custom-container-gap');
+    if (!root) return;
+
+    /* ── Completion reporting (Rise reads this from global scope) ── */
+    window.gapReportCompletion = function(){
+      try { window.parent.postMessage({ type: 'complete' }, '*'); }
+      catch (e) { console.error('[gap] postMessage failed', e); }
+    };
+
+    /* ── State ── */
+    var TOTAL_UNITS = 9;           // 4 tabs visited + 5 interaction milestones
+    var state = {
+      current: 1,
+      visited: { 1: true },
+      did: { viewToggle: false, loadSegment: false, friction: false, persona: false, flip: false },
+      completed: false
+    };
+
+    var tabs      = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels    = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    var progTrack = root.querySelector('#progTrack');
+    var progFill  = root.querySelector('#progFill');
+    var progNum   = root.querySelector('#progNum');
+    var stepLabel = root.querySelector('#stepLabel');
+    var prevBtn   = root.querySelector('#prevBtn');
+    var nextBtn   = root.querySelector('#nextBtn');
+
+    /* ── Progress ── */
+    function doneUnits(){
+      var n = 0;
+      for (var k in state.visited) if (state.visited[k]) n++;
+      for (var d in state.did) if (state.did[d]) n++;
+      return n;
+    }
+
+    function updateProgress(){
+      var pct = Math.round(doneUnits() / TOTAL_UNITS * 100);
+      if (pct > 100) pct = 100;
+      progFill.style.width = pct + '%';
+      progTrack.setAttribute('aria-valuenow', String(pct));
+      progNum.textContent = pct + '% explored';
+      if (pct === 100 && !state.completed){
+        state.completed = true;
+        window.gapReportCompletion();
+      }
+    }
+
+    function mark(key){
+      if (state.did[key]) return;
+      state.did[key] = true;
+      updateProgress();
+    }
+
+    /* ── Tabs ── */
+    function selectTab(n, focus){
+      n = Math.max(1, Math.min(4, n));
+      state.current = n;
+      state.visited[n] = true;
+
+      tabs.forEach(function(tab){
+        var idx = Number(tab.getAttribute('data-tab'));
+        var on = idx === n;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        tab.classList.toggle('is-visited', !!state.visited[idx]);
+        if (on && focus) tab.focus();
+      });
+
+      panels.forEach(function(p, i){
+        p.hidden = (i + 1) !== n;
+      });
+
+      stepLabel.textContent = 'Section ' + n + ' of 4';
+      prevBtn.disabled = n === 1;
+      nextBtn.disabled = n === 4;
+      updateProgress();
+    }
+
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        selectTab(Number(tab.getAttribute('data-tab')), false);
+      });
+      tab.addEventListener('keydown', function(e){
+        var n = Number(tab.getAttribute('data-tab'));
+        var handled = true;
+        if (e.key === 'ArrowRight')      selectTab(n + 1, true);
+        else if (e.key === 'ArrowLeft')  selectTab(n - 1, true);
+        else if (e.key === 'Home')       selectTab(1, true);
+        else if (e.key === 'End')        selectTab(4, true);
+        else handled = false;
+        if (handled) e.preventDefault();
+      });
+    });
+
+    prevBtn.addEventListener('click', function(){ selectTab(state.current - 1, false); });
+    nextBtn.addEventListener('click', function(){ selectTab(state.current + 1, false); });
+
+    /* ── Tab 1: view toggle ── */
+    var viewGroup = root.querySelector('[data-view]').parentNode;
+    viewGroup.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-view]') : null;
+      if (!btn) return;
+      var mode = btn.getAttribute('data-view');
+      Array.prototype.forEach.call(viewGroup.querySelectorAll('[data-view]'), function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      root.classList.remove('mode-side', 'mode-expert', 'mode-novice');
+      root.classList.add('mode-' + mode);
+      mark('viewToggle');
+    });
+
+    /* ── Generic accordion cards (delegated) ── */
+    root.addEventListener('click', function(e){
+      var head = e.target.closest ? e.target.closest('[data-card]') : null;
+      if (!head) return;
+      var body = document.getElementById(head.getAttribute('aria-controls'));
+      var open = head.getAttribute('aria-expanded') === 'true';
+      head.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (body) body.hidden = open;
+    });
+
+    /* ── Tab 2A: load meter ── */
+    var LOAD = {
+      low:  { intrinsic: 35, germane: 55, extraneous: 10, badge: 'Optimal Learning Zone', kind: 'ok' },
+      high: { intrinsic: 35, germane: 0,  extraneous: 65, badge: 'Working Memory Overflow — Learner Freeze', kind: 'warn' }
+    };
+
+    var COPY = {
+      intrinsic: '<span class="tag">Intrinsic load · the core concept</span><p style="margin:0">The natural difficulty of the new tech skill itself — for example how an API or a prompt actually works. It cannot be removed, only paced.</p>',
+      germane:   '<span class="tag">Germane load · productive struggle — the learner’s job</span><p style="margin:0">The effort spent connecting dots and building new mental models. You <strong>want</strong> learners to wrestle here; this is where learning happens.</p>',
+      extraneous:'<span class="tag">Extraneous load · unproductive friction — the designer’s job to kill</span><p style="margin:0">Wasted mental effort caused by unclear instructions, messy slides, hidden file extensions or OS quirks. When extraneous friction eats the bucket, 0% is left for actual learning.</p>'
+    };
+
+    var segs = {
+      intrinsic:  root.querySelector('#segIntrinsic'),
+      germane:    root.querySelector('#segGermane'),
+      extraneous: root.querySelector('#segExtraneous')
+    };
+    var loadBadge     = root.querySelector('#loadBadge');
+    var loadBadgeText = root.querySelector('#loadBadgeText');
+    var loadCallout   = root.querySelector('#loadCallout');
+    var frictionState = 'low';
+
+    function renderLoad(){
+      var cfg = LOAD[frictionState];
+
+      ['intrinsic', 'germane', 'extraneous'].forEach(function(k){
+        var seg = segs[k];
+        var pct = cfg[k];
+        seg.style.width = pct + '%';
+        seg.classList.toggle('is-zero', pct === 0);
+        seg.textContent = pct === 0 ? '0%' : capitalize(k) + ' ' + pct + '%';
+        seg.setAttribute('aria-label', capitalize(k) + ' load: ' + pct + ' percent');
+      });
+
+      loadBadge.className = 'badge ' + cfg.kind;
+      loadBadgeText.textContent = cfg.badge;
+    }
+
+    function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    var frictionGroup = root.querySelector('[data-friction]').parentNode;
+    frictionGroup.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-friction]') : null;
+      if (!btn) return;
+      frictionState = btn.getAttribute('data-friction');
+      Array.prototype.forEach.call(frictionGroup.querySelectorAll('[data-friction]'), function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderLoad();
+      mark('friction');
+    });
+
+    root.querySelector('#meter').addEventListener('click', function(e){
+      var seg = e.target.closest ? e.target.closest('.seg') : null;
+      if (!seg) return;
+      ['intrinsic', 'germane', 'extraneous'].forEach(function(k){
+        segs[k].setAttribute('aria-pressed', seg === segs[k] ? 'true' : 'false');
+      });
+      var key = seg.classList.contains('intrinsic') ? 'intrinsic'
+              : seg.classList.contains('germane')   ? 'germane'
+              : 'extraneous';
+      loadCallout.style.borderLeftColor = key === 'extraneous' ? '#CC2229' : key === 'germane' ? '#2E7D5B' : '#1B3A6B';
+      loadCallout.innerHTML = COPY[key];
+      mark('loadSegment');
+    });
+
+    /* ── Tab 2B: personas (accordion, one open at a time) ── */
+    var personaWrap = root.querySelector('#personas');
+    personaWrap.addEventListener('click', function(e){
+      var card = e.target.closest ? e.target.closest('[data-persona]') : null;
+      if (!card) return;
+      var detail = document.getElementById(card.getAttribute('aria-controls'));
+      var open = card.getAttribute('aria-expanded') === 'true';
+
+      Array.prototype.forEach.call(personaWrap.querySelectorAll('[data-persona]'), function(c){
+        c.setAttribute('aria-expanded', 'false');
+        var d = document.getElementById(c.getAttribute('aria-controls'));
+        if (d) d.hidden = true;
+      });
+
+      if (!open){
+        card.setAttribute('aria-expanded', 'true');
+        if (detail) detail.hidden = false;
+      }
+      mark('persona');
+    });
+
+    /* ── Tab 3: flip cards ── */
+    var playbook   = root.querySelector('#playbook');
+    var exploredEl = root.querySelector('#exploredCount');
+    var explored   = {};
+
+    playbook.addEventListener('click', function(e){
+      var card = e.target.closest ? e.target.closest('[data-flip]') : null;
+      if (!card) return;
+      var open = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', open ? 'false' : 'true');
+
+      var front = card.querySelector('[data-front]');
+      var back  = card.querySelector('[data-back]');
+      if (front) front.hidden = !open;
+      if (back)  back.hidden  = open;
+
+      if (!open){
+        explored[card.getAttribute('aria-controls')] = true;
+        var n = Object.keys(explored).length;
+        exploredEl.textContent = 'Explored: ' + n + ' / 6';
+        mark('flip');
+      }
+    });
+
+    /* ── Tab 4: checklist + ticket ── */
+    var checks      = Array.prototype.slice.call(root.querySelectorAll('[data-check]'));
+    var checkCount  = root.querySelector('#checkCount');
+    var ticket      = root.querySelector('#ticket');
+    var lockNote    = root.querySelector('#lockNote');
+    var fStep       = root.querySelector('#f-step');
+    var fError      = root.querySelector('#f-error');
+    var fChecked    = root.querySelector('#f-checked');
+    var copyBtn     = root.querySelector('#copyBtn');
+    var resetBtn    = root.querySelector('#resetBtn');
+    var copiedMsg   = root.querySelector('#copiedMsg');
+
+    function syncChecklist(){
+      var n = checks.filter(function(c){ return c.checked; }).length;
+      checkCount.textContent = n + ' / 7 checks completed';
+
+      var unlocked = n === checks.length;
+      ticket.classList.toggle('is-locked', !unlocked);
+      ticket.classList.toggle('is-unlocked', unlocked);
+      [fStep, fError, fChecked, copyBtn].forEach(function(el){ el.disabled = !unlocked; });
+
+      lockNote.textContent = unlocked
+        ? 'Unlocked. Fill in the three fields, then copy the formatted ticket into your support channel.'
+        : 'Complete all 7 checks to unlock. A good request is the difference between one reply and five.';
+
+      if (unlocked){
+        fChecked.value = checks.map(function(c){ return '- [x] ' + c.getAttribute('data-label'); }).join('\n');
+      }
+    }
+
+    checks.forEach(function(c){ c.addEventListener('change', syncChecklist); });
+
+    resetBtn.addEventListener('click', function(){
+      checks.forEach(function(c){ c.checked = false; });
+      fStep.value = '';
+      fError.value = '';
+      fChecked.value = '';
+      copiedMsg.classList.remove('on');
+      syncChecklist();
+      checks[0].focus();
+    });
+
+    function buildTicket(){
+      var lines = [
+        'SUPPORT REQUEST',
+        '',
+        '1. Step or command I ran:',
+        (fStep.value.trim() || '(not filled in)'),
+        '',
+        '2. Exact error message:',
+        (fError.value.trim() || '(no error message shown)'),
+        '',
+        '3. What I already checked:',
+        (fChecked.value.trim() || '(nothing listed)')
+      ];
+      return lines.join('\n');
+    }
+
+    function showCopied(){
+      copiedMsg.classList.add('on');
+      setTimeout(function(){ copiedMsg.classList.remove('on'); }, 2200);
+    }
+
+    function legacyCopy(text){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    copyBtn.addEventListener('click', function(){
+      var text = buildTicket();
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(showCopied, function(){
+          if (legacyCopy(text)) showCopied();
+        });
+      } else if (legacyCopy(text)){
+        showCopied();
+      }
+    });
+
+    /* ── Init ── */
+    renderLoad();
+    syncChecklist();
+    selectTab(1, false);
+    updateProgress();
+  } catch (err) {
+    console.error('[gap]', err);
+  }
+})();
+</script>
+</body>
+</html>
