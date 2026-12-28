@@ -521,16 +521,44 @@
     opacity: 0.68;
   }
 
-  /* ---------- Facts ---------- */
+  /* ---------- Facts (collapsible) ---------- */
+  #custom-container-states-of-matter .facts-panel { padding: 0; margin-top: 16px; }
+  #custom-container-states-of-matter .facts-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.65;
+    cursor: pointer;
+    list-style: none;
+    transition: opacity 0.25s ease;
+  }
+  #custom-container-states-of-matter .facts-summary::-webkit-details-marker { display: none; }
+  #custom-container-states-of-matter .facts-summary::marker { content: ""; }
+  #custom-container-states-of-matter .facts-summary:hover { opacity: 0.9; }
+  #custom-container-states-of-matter .facts-summary:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+  #custom-container-states-of-matter .facts-summary svg { flex-shrink: 0; transition: transform 0.25s ease; }
+  #custom-container-states-of-matter .facts-panel[open] .facts-summary { opacity: 0.9; border-bottom: 1px solid var(--ink); }
+  #custom-container-states-of-matter .facts-panel[open] .facts-summary svg { transform: rotate(180deg); }
   #custom-container-states-of-matter .facts-list {
     margin: 0;
-    padding-left: 18px;
+    padding: 16px 18px 16px 36px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
   #custom-container-states-of-matter .facts-list li { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
   #custom-container-states-of-matter .facts-list li::marker { color: var(--red); }
+
+  /* The [hidden] attribute must win over any display rule (hidden vs display:flex) */
+  #custom-container-states-of-matter [hidden] { display: none !important; }
 
   #custom-container-states-of-matter .sr-only {
     position: absolute;
@@ -616,10 +644,15 @@
         <div class="tile"><span class="k">Kelvin</span><span class="v" id="tileK">293 K</span></div>
       </div>
 
-      <div class="panel">
-        <h3 class="panel-title">About <span id="factsTitle">Water</span></h3>
+      <details class="panel facts-panel" id="factsPanel">
+        <summary class="facts-summary">
+          <span>About <span id="factsTitle">Water</span></span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </summary>
         <ul class="facts-list" id="factsList"></ul>
-      </div>
+      </details>
     </section>
 
     <!-- ============ RIGHT: controls ============ -->
@@ -1124,29 +1157,15 @@
       ladder.appendChild(axis);
     }
 
-    function buildFacts() {
-      for (var i = 0; i < KEYS.length; i++) {
-        var key = KEYS[i];
-        var el = ELEMENTS[key];
-        var list = document.createElement('ul');
-        list.className = 'facts-list';
-        list.setAttribute('data-facts', key);
-        list.hidden = key !== state.active;
-        for (var f = 0; f < el.facts.length; f++) {
-          var li = document.createElement('li');
-          li.textContent = el.facts[f];
-          list.appendChild(li);
-        }
-        factsList.parentNode.appendChild(list);
-      }
-    }
-
     function showFacts(key) {
-      var lists = factsList.parentNode.querySelectorAll('[data-facts]');
-      for (var i = 0; i < lists.length; i++) {
-        lists[i].hidden = lists[i].getAttribute('data-facts') !== key;
+      var el = ELEMENTS[key];
+      factsTitle.textContent = el.name;
+      factsList.innerHTML = '';
+      for (var i = 0; i < el.facts.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = el.facts[i];
+        factsList.appendChild(li);
       }
-      factsTitle.textContent = ELEMENTS[key].name;
     }
 
     /* ---------------- sizing ---------------- */
@@ -1257,7 +1276,6 @@
 
     buildElementButtons();
     buildLadder();
-    buildFacts();
     resize();
     showFacts(state.active);
     render(false);
