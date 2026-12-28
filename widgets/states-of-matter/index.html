@@ -714,7 +714,26 @@
 
 <script>
 (function () {
+  // Completion travels two channels, because the widget can be hosted in
+  // two different places, and each host speaks a different protocol:
+  //
+  //   postMessage - a worker-delivered embed (our own page), and a Rise
+  //                code block that iframes this widget. In the code-block
+  //                case window.parent is the code-block frame, NOT the
+  //                Rise player, so the widget cannot reach
+  //                RiseLMSInterface itself - postMessage is the only
+  //                channel out, and the code block relays it.
+  //   RiseLMSInterface.finish() - when this widget is a direct child of
+  //                the Rise player, the native way to mark it complete.
+  //
+  // Fire both, each guarded, so neither can break the other.
   window.statesOfMatterReportCompletion = function () {
+    try {
+      var iface = null;
+      try { iface = window.parent && window.parent.RiseLMSInterface; }
+      catch (e) { iface = null; }  // cross-origin parent: reading a property throws
+      if (iface && typeof iface.finish === 'function') { iface.finish(); }
+    } catch (e) { console.error('[states-of-matter] RiseLMSInterface.finish failed', e); }
     try { window.parent.postMessage({ type: 'complete' }, '*'); }
     catch (e) { console.error('[states-of-matter] postMessage failed', e); }
   };
