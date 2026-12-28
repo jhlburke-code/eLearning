@@ -272,20 +272,28 @@
     gap: 10px;
   }
   #custom-container-org-ai .switch-label {
+    border: none;
+    background: transparent;
+    padding: 8px 4px;
+    font-family: 'Urbanist', sans-serif;
     font-size: 12.5px;
     font-weight: 700;
     color: var(--ink);
     opacity: 0.5;
-    text-align: left;
+    cursor: pointer;
     transition: opacity 0.3s ease, color 0.3s ease;
   }
+  #custom-container-org-ai .switch-label:hover { opacity: 0.85; }
+  #custom-container-org-ai .switch-label:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+  #custom-container-org-ai #lblBefore { text-align: left; }
+  #custom-container-org-ai #lblAfter { text-align: right; }
   #custom-container-org-ai .switch-label.active { opacity: 1; color: var(--navy); }
   #custom-container-org-ai .switch-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 64px;
-    height: 32px;
+    width: 76px;
+    height: 38px;
     padding: 0;
     border: 1px solid var(--ink);
     border-radius: 999px;
@@ -294,6 +302,7 @@
     cursor: pointer;
     transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
   }
+  #custom-container-org-ai .switch-btn:hover { border-color: var(--red); color: var(--red); }
   #custom-container-org-ai .switch-btn[data-on="1"] { background: var(--red); border-color: var(--red); color: var(--white); }
   #custom-container-org-ai .switch-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   #custom-container-org-ai .switch-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
@@ -532,13 +541,13 @@
         </button>
       </h3>
       <div class="switch">
-        <span class="switch-label active" id="lblBefore">Before AI</span>
-        <button type="button" class="switch-btn" id="toggleBtn" data-on="0" aria-pressed="false" aria-label="Switch between before and after AI transformation">
+        <button type="button" class="switch-label active" id="lblBefore" aria-pressed="true">Before AI</button>
+        <button type="button" class="switch-btn" id="toggleBtn" data-on="0" aria-pressed="false" aria-label="Switch between before and after AI transformation" title="Switch between before and after AI">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 12h14"/><path d="M15 8l4 4-4 4"/><path d="M19 12H5"/><path d="M9 16l-4-4 4-4"/>
           </svg>
         </button>
-        <span class="switch-label" id="lblAfter">After AI</span>
+        <button type="button" class="switch-label" id="lblAfter" aria-pressed="false">After AI</button>
       </div>
       <p class="switch-note" id="switchNote">Before: work passes from team to team, so every hand-off is a queue.</p>
     </div>
@@ -1091,6 +1100,8 @@
       var after = state.target > 0.5;
       lblBefore.className = 'switch-label' + (after ? '' : ' active');
       lblAfter.className = 'switch-label' + (after ? ' active' : '');
+      lblBefore.setAttribute('aria-pressed', after ? 'false' : 'true');
+      lblAfter.setAttribute('aria-pressed', after ? 'true' : 'false');
       toggleBtn.setAttribute('data-on', after ? '1' : '0');
       toggleBtn.setAttribute('aria-pressed', after ? 'true' : 'false');
       switchNote.textContent = after ? STATE_AFTER.handoffNote : STATE_BEFORE.handoffNote;
@@ -1139,7 +1150,9 @@
     /* ---------------- toggle ---------------- */
 
     function setMode(after) {
-      state.target = after ? 1 : 0;
+      var next = after ? 1 : 0;
+      if (next === state.target) { return; }
+      state.target = next;
       renderLabels();
       if (after) { state.seenAfter = true; } else { state.seenBefore = true; }
       renderGoal();
@@ -1148,9 +1161,14 @@
         : 'Before AI transformation. Eight direct hand-offs, larger teams, long queues.';
     }
 
+    // Every part of the switch is a control: the pill toggles, and each label
+    // jumps straight to its own state. Clicking the word "After AI" has to
+    // work - it is what the operator thinks they are clicking.
     toggleBtn.addEventListener('click', function () {
       setMode(state.target < 0.5);
     });
+    lblBefore.addEventListener('click', function () { setMode(false); });
+    lblAfter.addEventListener('click', function () { setMode(true); });
 
     /* ---------------- info layers ---------------- */
 
