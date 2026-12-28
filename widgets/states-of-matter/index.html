@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>States of Matter — Heat It, Cool It</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0 0 40px 0; background-color: transparent; }
+
+  #custom-container-states-of-matter,
+  #custom-container-states-of-matter * { box-sizing: border-box; }
+
+  #custom-container-states-of-matter {
+    --navy: #1B3A6B;
+    --red: #CC2229;
+    --surface: #F4F7FA;
+    --ink: #0F2347;
+    --white: #FFFFFF;
+    --stage-h: 320px;
+    font-family: 'Urbanist', sans-serif;
+    background-color: #F4F7FA;
+    max-width: 1200px;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+    border-radius: 8px;
+    padding: 28px 32px;
+    color: #0F2347;
+    border: 1px solid #0F2347;
+  }
+
+  #custom-container-states-of-matter h1,
+  #custom-container-states-of-matter h2,
+  #custom-container-states-of-matter h3 { margin: 0; }
+
+  /* ---------- Header ---------- */
+  #custom-container-states-of-matter .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(15, 35, 71, 0.16);
+  }
+  #custom-container-states-of-matter .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  #custom-container-states-of-matter .eyebrow svg { flex-shrink: 0; }
+  #custom-container-states-of-matter .hdr h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 6px 0 4px;
+  }
+  #custom-container-states-of-matter .hdr .sub {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.85;
+    max-width: 56ch;
+  }
+  #custom-container-states-of-matter .goal { min-width: 240px; flex: 0 0 240px; }
+  #custom-container-states-of-matter .goal-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.65;
+    margin-bottom: 7px;
+  }
+  #custom-container-states-of-matter .progress {
+    height: 10px;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  #custom-container-states-of-matter .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--navy);
+    transition: width 0.35s ease;
+  }
+  #custom-container-states-of-matter .goal-count {
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  #custom-container-states-of-matter .goal-msg {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--red);
+  }
+  #custom-container-states-of-matter .goal-msg:empty { display: none; }
+
+  /* ---------- Layout ---------- */
+  #custom-container-states-of-matter .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 22px;
+    align-items: start;
+  }
+
+  /* ---------- Stage ---------- */
+  #custom-container-states-of-matter .stage {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  #custom-container-states-of-matter .stage canvas {
+    display: block;
+    width: 100%;
+    height: var(--stage-h);
+    background-color: var(--tint, transparent);
+    transition: background-color 0.45s ease;
+  }
+  #custom-container-states-of-matter .stage-chip {
+    position: absolute;
+    top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  #custom-container-states-of-matter .stage-chip.state { left: 14px; }
+  #custom-container-states-of-matter .stage-chip.temp { right: 14px; font-variant-numeric: tabular-nums; }
+  #custom-container-states-of-matter .stage-chip .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--navy);
+    flex-shrink: 0;
+  }
+  #custom-container-states-of-matter .stage-chip .temp-unit { font-size: 12px; font-weight: 600; opacity: 0.65; }
+
+  #custom-container-states-of-matter .stage-info { margin-top: 16px; }
+  #custom-container-states-of-matter .stage-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #custom-container-states-of-matter .stage-title h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  #custom-container-states-of-matter .formula {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  #custom-container-states-of-matter .stage-desc {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  #custom-container-states-of-matter .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  #custom-container-states-of-matter .tile {
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  #custom-container-states-of-matter .tile .k {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.6;
+  }
+  #custom-container-states-of-matter .tile .v {
+    display: block;
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Panels ---------- */
+  #custom-container-states-of-matter .panel {
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  #custom-container-states-of-matter .panel:last-child { margin-bottom: 0; }
+  #custom-container-states-of-matter .panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.65;
+    margin-bottom: 12px;
+  }
+
+  /* ---------- Element picker ---------- */
+  #custom-container-states-of-matter .el-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #custom-container-states-of-matter .el-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 12px 13px;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Urbanist', sans-serif;
+    text-align: left;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  #custom-container-states-of-matter .el-btn:not([aria-pressed="true"]):hover { border-color: var(--red); }
+  #custom-container-states-of-matter .el-btn[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  #custom-container-states-of-matter .el-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+  }
+  #custom-container-states-of-matter .el-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 35, 71, 0.45);
+  }
+  #custom-container-states-of-matter .el-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #custom-container-states-of-matter .el-btn[aria-pressed="true"] .el-name { color: var(--white); }
+  #custom-container-states-of-matter .el-state-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+  }
+  #custom-container-states-of-matter .el-flag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+  }
+  #custom-container-states-of-matter .el-flag:empty { display: none; }
+  #custom-container-states-of-matter .el-btn[aria-pressed="true"] .el-flag { color: #FFD9DA; }
+  #custom-container-states-of-matter .el-state {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.68;
+  }
+  #custom-container-states-of-matter .el-btn[aria-pressed="true"] .el-state { color: var(--white); opacity: 0.88; }
+
+  /* ---------- Temperature controls ---------- */
+  #custom-container-states-of-matter .temp-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  #custom-container-states-of-matter .temp-val {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  #custom-container-states-of-matter .temp-unit { font-size: 17px; font-weight: 600; color: var(--ink); opacity: 0.65; }
+  #custom-container-states-of-matter .temp-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    opacity: 0.5;
+    margin-top: -2px;
+  }
+  #custom-container-states-of-matter input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+  }
+  #custom-container-states-of-matter input[type="range"]:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+  #custom-container-states-of-matter input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1B3A6B 0%, #4C6E9E 48%, #CC2229 100%);
+  }
+  #custom-container-states-of-matter input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #0F2347;
+    margin-top: -6px;
+  }
+  #custom-container-states-of-matter input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1B3A6B 0%, #4C6E9E 48%, #CC2229 100%);
+  }
+  #custom-container-states-of-matter input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #0F2347;
+  }
+
+  #custom-container-states-of-matter .temp-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  #custom-container-states-of-matter .interactive-element {
+    background-color: #1B3A6B;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 600;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  #custom-container-states-of-matter .interactive-element:hover { background-color: #CC2229; }
+  #custom-container-states-of-matter .interactive-element:focus-visible { outline: 3px solid #0F2347; outline-offset: 3px; }
+  #custom-container-states-of-matter .interactive-element svg { flex-shrink: 0; }
+
+  #custom-container-states-of-matter .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #custom-container-states-of-matter .chip {
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Urbanist', sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  #custom-container-states-of-matter .chip:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  #custom-container-states-of-matter .chip:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  /* ---------- Phase ladder ---------- */
+  #custom-container-states-of-matter .ladder {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 9px 12px;
+    align-items: center;
+  }
+  #custom-container-states-of-matter .lad-name { display: flex; flex-direction: column; gap: 1px; }
+  #custom-container-states-of-matter .lad-el { font-size: 13px; font-weight: 700; color: var(--ink); }
+  #custom-container-states-of-matter .lad-pts {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    opacity: 0.62;
+  }
+  #custom-container-states-of-matter .lad-track {
+    position: relative;
+    height: 26px;
+    background: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+  }
+  #custom-container-states-of-matter .lad-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: rgba(27, 58, 107, 0.16);
+    border-left: 1px solid rgba(27, 58, 107, 0.55);
+    border-right: 1px solid rgba(27, 58, 107, 0.55);
+    min-width: 3px;
+  }
+  #custom-container-states-of-matter .lad-marker {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    box-shadow: 0 0 0 2px #FFFFFF;
+  }
+  #custom-container-states-of-matter .lad-mp {
+    border-radius: 50%;
+    background: var(--navy);
+    top: 28%;
+    margin-top: -4.5px;
+  }
+  #custom-container-states-of-matter .lad-bp {
+    border-radius: 2px;
+    background: var(--red);
+    top: 72%;
+    margin-top: -4.5px;
+  }
+  #custom-container-states-of-matter .lad-now {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--ink);
+  }
+  #custom-container-states-of-matter .lad-now::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    background: var(--ink);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #FFFFFF;
+  }
+  #custom-container-states-of-matter .lad-axis { position: relative; height: 15px; }
+  #custom-container-states-of-matter .lad-tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink);
+    opacity: 0.5;
+    font-variant-numeric: tabular-nums;
+  }
+  #custom-container-states-of-matter .lad-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.75;
+  }
+  #custom-container-states-of-matter .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  #custom-container-states-of-matter .legend-mark { box-shadow: 0 0 0 2px #FFFFFF; flex-shrink: 0; }
+  #custom-container-states-of-matter .legend-mp { width: 9px; height: 9px; border-radius: 50%; background: var(--navy); }
+  #custom-container-states-of-matter .legend-bp { width: 9px; height: 9px; border-radius: 2px; background: var(--red); }
+  #custom-container-states-of-matter .legend-now { width: 2px; height: 13px; background: var(--ink); }
+  #custom-container-states-of-matter .lad-note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    opacity: 0.68;
+  }
+
+  /* ---------- Facts ---------- */
+  #custom-container-states-of-matter .facts-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #custom-container-states-of-matter .facts-list li { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+  #custom-container-states-of-matter .facts-list li::marker { color: var(--red); }
+
+  #custom-container-states-of-matter .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    #custom-container-states-of-matter .main { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    #custom-container-states-of-matter {
+      width: calc(100% - 24px);
+      margin: 12px auto;
+      padding: 24px 16px;
+      --stage-h: 250px;
+    }
+    #custom-container-states-of-matter .hdr h1 { font-size: 25px; }
+    #custom-container-states-of-matter .goal { min-width: 0; flex: 1 1 100%; }
+    #custom-container-states-of-matter .el-group { grid-template-columns: 1fr; }
+    #custom-container-states-of-matter .tiles { grid-template-columns: 1fr; }
+    #custom-container-states-of-matter .ladder { grid-template-columns: 92px minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #custom-container-states-of-matter .progress-fill,
+    #custom-container-states-of-matter .stage canvas { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="custom-container-states-of-matter" role="region" aria-label="States of matter explorer">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h5"/>
+        </svg>
+        Explore
+      </span>
+      <h1>States of Matter</h1>
+      <p class="sub">Heat or cool water, mercury and hydrogen. Each one changes at its own temperature.</p>
+    </div>
+    <div class="goal">
+      <div class="goal-label">Goal: see all 3 change</div>
+      <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Elements observed changing state">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="goal-count" id="goalCount">0 of 3 elements seen changing state</div>
+      <p class="goal-msg" id="goalMsg"></p>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ============ LEFT: simulation stage ============ -->
+    <section class="stage-col">
+      <div class="stage">
+        <canvas id="stageCanvas" role="img" aria-label="Particles of water in the solid state"></canvas>
+        <div class="stage-chip state"><span class="dot" id="badgeDot"></span><span id="badgeText">Liquid</span></div>
+        <div class="stage-chip temp"><span id="tempChip">20</span><span class="temp-unit">&deg;C</span></div>
+      </div>
+
+      <div class="stage-info">
+        <div class="stage-title">
+          <h2 id="elName">Water</h2>
+          <span class="formula" id="elFormula">H&#8322;O</span>
+        </div>
+        <p class="stage-desc" id="elDesc"></p>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="k">Melts at</span><span class="v" id="tileMp">0 &deg;C</span></div>
+        <div class="tile"><span class="k">Boils at</span><span class="v" id="tileBp">100 &deg;C</span></div>
+        <div class="tile"><span class="k">Kelvin</span><span class="v" id="tileK">293 K</span></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">About <span id="factsTitle">Water</span></h3>
+        <ul class="facts-list" id="factsList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: controls ============ -->
+    <section class="ctrl-col">
+
+      <div class="panel">
+        <h3 class="panel-title">Choose an element</h3>
+        <div class="el-group" id="elGroup" role="group" aria-label="Choose an element"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Temperature</h3>
+        <div class="temp-readout">
+          <span class="temp-val" id="tempVal">20</span>
+          <span class="temp-unit">&deg;C</span>
+        </div>
+        <input type="range" id="tempSlider" min="-270" max="400" step="1" value="20"
+               aria-label="Temperature in degrees Celsius" aria-valuetext="20 degrees Celsius">
+        <div class="temp-scale"><span>&minus;270</span><span>0</span><span>400</span></div>
+
+        <div class="temp-buttons">
+          <button type="button" class="interactive-element" id="btnCool">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>
+            </svg>
+            Cool
+          </button>
+          <button type="button" class="interactive-element" id="btnHeat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+            </svg>
+            Heat
+          </button>
+        </div>
+
+        <div class="chip-row">
+          <button type="button" class="chip" id="chipMelt">Melt point</button>
+          <button type="button" class="chip" id="chipBoil">Boil point</button>
+          <button type="button" class="chip" id="chipRoom">Room temp (20 &deg;C)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Where each element changes</h3>
+        <div class="ladder" id="ladder"></div>
+        <div class="lad-legend">
+          <span class="legend-item"><span class="legend-mark legend-mp"></span>melts</span>
+          <span class="legend-item"><span class="legend-mark legend-bp"></span>boils</span>
+          <span class="legend-item"><span class="legend-mark legend-now"></span>you are here</span>
+        </div>
+        <p class="lad-note">The shaded band is each element&rsquo;s liquid range. Hydrogen&rsquo;s band is tiny &mdash; it jumps from solid straight to gas.</p>
+      </div>
+
+    </section>
+  </div>
+
+  <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  window.statesOfMatterReportCompletion = function () {
+    try { window.parent.postMessage({ type: 'complete' }, '*'); }
+    catch (e) { console.error('[states-of-matter] postMessage failed', e); }
+  };
+
+  try {
+    var root = document.getElementById('custom-container-states-of-matter');
+    if (!root) { return; }
+    function q(id) { return root.querySelector('#' + id); }
+
+    /* ---------------- data ---------------- */
+
+    var MIN_T = -270;
+    var MAX_T = 400;
+    var STEP = 10;
+
+    var ELEMENTS = {
+      water: {
+        key: 'water',
+        name: 'Water',
+        formula: 'H₂O',
+        mp: 0,
+        bp: 100,
+        dot: '#3D7FBF',
+        solid: '#CFE4F3',
+        liquid: '#3D7FBF',
+        gas: '#DEECF8',
+        radius: 5,
+        mobility: 1.0,
+        desc: {
+          solid: 'Ice. The particles are locked in a lattice, so the solid keeps its own shape.',
+          liquid: 'Water. The particles slide past one another, so the liquid takes the shape of its container.',
+          gas: 'Steam. The particles fly free and spread out, filling the whole space.'
+        },
+        facts: [
+          'Melts at 0 °C and boils at 100 °C at sea level.',
+          'It is a liquid between 0 °C and 100 °C — a window 100 degrees wide.',
+          'Ice is less dense than liquid water, so it floats.',
+          'Water is the only everyday substance you meet as a solid, a liquid and a gas.'
+        ]
+      },
+      mercury: {
+        key: 'mercury',
+        name: 'Mercury',
+        formula: 'Hg',
+        mp: -38.8,
+        bp: 356.7,
+        dot: '#8C99A6',
+        solid: '#C6CDD5',
+        liquid: '#8C99A6',
+        gas: '#CBD2DA',
+        radius: 5.4,
+        mobility: 0.6,
+        desc: {
+          solid: 'Solid mercury. The particles are locked in place. It only stays solid below -38.8 °C.',
+          liquid: 'Liquid mercury. A metal that flows like water — it is a liquid at room temperature.',
+          gas: 'Mercury vapour. The particles fly free and spread out through the whole space.'
+        },
+        facts: [
+          'Melts at -38.8 °C and boils at 356.7 °C.',
+          'It is a metal, but it is liquid at room temperature, around 20 °C.',
+          'Its liquid range lasts about 395 degrees — nearly four times longer than water.',
+          'Mercury is toxic, so it is never used in everyday things.'
+        ]
+      },
+      hydrogen: {
+        key: 'hydrogen',
+        name: 'Hydrogen',
+        formula: 'H₂',
+        mp: -259.2,
+        bp: -252.9,
+        dot: '#7C93B8',
+        solid: '#E4EDF9',
+        liquid: '#AFC3E4',
+        gas: '#D9E4F4',
+        radius: 4.6,
+        mobility: 1.4,
+        desc: {
+          solid: 'Solid hydrogen. It must be colder than -259 °C before the particles lock into a lattice.',
+          liquid: 'Liquid hydrogen. This state lasts for only about 6 degrees — it is easy to miss.',
+          gas: 'Hydrogen gas. Above -253 °C it is a gas, and this is the form you meet most often.'
+        },
+        facts: [
+          'Melts at -259.2 °C and boils at -252.9 °C.',
+          'Its liquid range is only about 6 degrees wide, so it jumps from solid to gas.',
+          'It has to be near -260 °C before hydrogen freezes solid.',
+          'Hydrogen is the most common element in the universe.'
+        ]
+      }
+    };
+
+    var KEYS = ['water', 'mercury', 'hydrogen'];
+
+    var state = {
+      active: 'water',
+      temps: { water: 20, mercury: 20, hydrogen: 20 },
+      seen: { water: {}, mercury: {}, hydrogen: {} },
+      completed: false
+    };
+
+    /* ---------------- helpers ---------------- */
+
+    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+    function stateOf(el, T) { return T < el.mp ? 'solid' : (T < el.bp ? 'liquid' : 'gas'); }
+    // Melt ramp is centred on the melting point, vapour ramp on the boiling point.
+    // Width scales with the size of the liquid range, so hydrogen's razor-thin
+    // window stays visibly narrow while water melts over a comfortable band.
+    function meltBlend(el, T) {
+      var w = Math.min(8, Math.max(0.6, (el.bp - el.mp) * 0.15));
+      return clamp((T - (el.mp - w)) / (2 * w), 0, 1);
+    }
+    function vaporBlend(el, T) {
+      var w = Math.min(12, Math.max(0.6, (el.bp - el.mp) * 0.15));
+      return clamp((T - (el.bp - w)) / (2 * w), 0, 1);
+    }
+    function fmtT(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ''); }
+    function hex2rgb(h) {
+      var s = h.replace('#', '');
+      return [parseInt(s.substr(0, 2), 16), parseInt(s.substr(2, 2), 16), parseInt(s.substr(4, 2), 16)];
+    }
+    function mixRgb(a, b, t) {
+      t = clamp(t, 0, 1);
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ];
+    }
+    function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+    function pct(t) { return clamp((t - MIN_T) / (MAX_T - MIN_T) * 100, 0, 100); }
+    function stateColour(el, st) { return st === 'solid' ? el.solid : (st === 'liquid' ? el.liquid : el.gas); }
+    function tempTint(T) {
+      var t = clamp((T - MIN_T) / (MAX_T - MIN_T), 0, 1);
+      var mid = [244, 247, 250];
+      var c = t < 0.5 ? mixRgb(mid, hex2rgb('#1B3A6B'), t / 0.5) : mixRgb(mid, hex2rgb('#CC2229'), (t - 0.5) / 0.5);
+      return rgba(c, 0.13);
+    }
+    function kelvin(T) { return Math.round(T + 273.15); }
+
+    /* ---------------- DOM refs ---------------- */
+
+    var canvas = q('stageCanvas');
+    var ctx = (canvas && canvas.getContext) ? canvas.getContext('2d') : null;
+    var badgeDot = q('badgeDot');
+    var badgeText = q('badgeText');
+    var tempChip = q('tempChip');
+    var elName = q('elName');
+    var elFormula = q('elFormula');
+    var elDesc = q('elDesc');
+    var tileMp = q('tileMp');
+    var tileBp = q('tileBp');
+    var tileK = q('tileK');
+    var tempVal = q('tempVal');
+    var tempSlider = q('tempSlider');
+    var btnHeat = q('btnHeat');
+    var btnCool = q('btnCool');
+    var chipMelt = q('chipMelt');
+    var chipBoil = q('chipBoil');
+    var chipRoom = q('chipRoom');
+    var elGroup = q('elGroup');
+    var ladder = q('ladder');
+    var factsList = q('factsList');
+    var factsTitle = q('factsTitle');
+    var progressBar = q('progressBar');
+    var progressFill = q('progressFill');
+    var goalCount = q('goalCount');
+    var goalMsg = q('goalMsg');
+    var liveRegion = q('liveRegion');
+
+    var reduced = (typeof window.matchMedia === 'function')
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+
+    /* ---------------- particle systems ---------------- */
+
+    var SPACING = 18;
+    var systems = {};
+
+    function buildSystem(key) {
+      var sys = { key: key, el: ELEMENTS[key], ps: [], cols: 1, rows: 1, W: 560, H: 320 };
+      systems[key] = sys;
+      return sys;
+    }
+    KEYS.forEach(buildSystem);
+
+    // Each particle owns three slots: a lattice slot (solid), a pooled slot in the
+    // lower band of the box (liquid) and a full-box slot (gas). Rendering morphs
+    // between them, so every phase transition is smooth and legible.
+    function layout(sys, W, H) {
+      var m = 30;
+      var cols = Math.max(2, Math.floor((W - m * 2) / SPACING) + 1);
+      var rows = Math.max(2, Math.floor((H - m * 2) / SPACING) + 1);
+      sys.cols = cols;
+      sys.rows = rows;
+      var stepX = (W - m * 2) / (cols - 1);
+      var stepY = (H - m * 2) / (rows - 1);
+      var n = cols * rows;
+      while (sys.ps.length < n) {
+        sys.ps.push({
+          c: 0, r: 0, sx: 0, sy: 0, dx: 0, dy: 0,
+          hx: Math.random(), hy: Math.random(), ph: Math.random() * 6.2832
+        });
+      }
+      while (sys.ps.length > n) { sys.ps.pop(); }
+      for (var i = 0; i < n; i++) {
+        var p = sys.ps[i];
+        p.c = i % cols;
+        p.r = Math.floor(i / cols);
+        p.sx = m + p.c * stepX;
+        p.sy = m + p.r * stepY;
+      }
+    }
+
+    function drawSystem(sys, T, ts) {
+      if (!ctx) { return; }
+      var el = sys.el;
+      var W = sys.W;
+      var H = sys.H;
+      var meltB = meltBlend(el, T);
+      var vapB = vaporBlend(el, T);
+
+      ctx.clearRect(0, 0, W, H);
+
+      // live motion offsets
+      var calm = reduced ? 0.25 : 1;
+      var swirl = (1.6 + 3.2 * meltB) * (1 - 0.55 * vapB) * calm;
+      var drift = 4.2 * vapB * calm;
+      var frozen = meltB < 0.08;
+
+      for (var i = 0; i < sys.ps.length; i++) {
+        var p = sys.ps[i];
+        var liquidX = p.hx * W;
+        var liquidY = H * 0.94 - Math.pow(p.hy, 1.8) * (H * 0.48);
+        var gasX = p.hx * W;
+        var gasY = p.hy * H;
+
+        var x = p.sx + (liquidX - p.sx) * meltB;
+        var y = p.sy + (liquidY - p.sy) * meltB;
+        x = x + (gasX - x) * vapB;
+        y = y + (gasY - y) * vapB;
+
+        var jx = 0;
+        var jy = 0;
+        if (frozen) {
+          jx = Math.sin(ts * 0.0032 + p.ph) * 0.8 * calm;
+          jy = Math.cos(ts * 0.0028 + p.ph) * 0.8 * calm;
+        } else {
+          jx = Math.sin(ts * 0.0016 + p.ph) * swirl;
+          jy = Math.cos(ts * 0.0013 + p.ph * 1.7) * swirl * 0.7;
+        }
+        if (drift > 0) {
+          jx += Math.sin(ts * 0.0042 + p.ph * 2.3) * drift;
+          jy += Math.cos(ts * 0.0037 + p.ph * 1.1) * drift;
+        }
+        p.dx = x + jx;
+        p.dy = y + jy;
+      }
+
+      // crystal lattice bonds (solid only)
+      if (meltB < 0.985) {
+        ctx.strokeStyle = 'rgba(27,58,107,' + (0.26 * (1 - meltB)).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var j = 0; j < sys.ps.length; j++) {
+          var a = sys.ps[j];
+          if (a.c < sys.cols - 1) {
+            var b = sys.ps[j + 1];
+            ctx.moveTo(a.dx, a.dy);
+            ctx.lineTo(b.dx, b.dy);
+          }
+          if (a.r < sys.rows - 1) {
+            var c2 = sys.ps[j + sys.cols];
+            ctx.moveTo(a.dx, a.dy);
+            ctx.lineTo(c2.dx, c2.dy);
+          }
+        }
+        ctx.stroke();
+      }
+
+      // particles, single batched fill
+      var base = mixRgb(hex2rgb(el.solid), hex2rgb(el.liquid), meltB);
+      var col = mixRgb(base, hex2rgb(el.gas), vapB);
+      var alpha = 1 - 0.22 * vapB;
+      var rad = el.radius * (1 - 0.16 * vapB);
+      ctx.fillStyle = rgba(col, alpha);
+      ctx.beginPath();
+      for (var k = 0; k < sys.ps.length; k++) {
+        var q2 = sys.ps[k];
+        ctx.moveTo(q2.dx + rad, q2.dy);
+        ctx.arc(q2.dx, q2.dy, rad, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+
+    /* ---------------- render ---------------- */
+
+    function render(announce) {
+      var active = ELEMENTS[state.active];
+      var T = state.temps[state.active];
+      var st = stateOf(active, T);
+
+      // stage
+      badgeDot.style.background = stateColour(active, st);
+      badgeText.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+      tempChip.textContent = fmtT(T);
+      elName.textContent = active.name;
+      elFormula.textContent = active.formula;
+      elDesc.textContent = active.desc[st];
+      tileMp.textContent = fmtT(active.mp) + ' °C';
+      tileBp.textContent = fmtT(active.bp) + ' °C';
+      tileK.textContent = kelvin(T) + ' K';
+      canvas.setAttribute('aria-label', 'Particles of ' + active.name + ' in the ' + st + ' state at ' + fmtT(T) + ' degrees Celsius');
+
+      // tint
+      root.style.setProperty('--tint', tempTint(T));
+
+      // controls
+      tempVal.textContent = fmtT(T);
+      tempSlider.value = String(T);
+      tempSlider.setAttribute('aria-valuetext', fmtT(T) + ' degrees Celsius, ' + st);
+
+      // element buttons
+      for (var i = 0; i < KEYS.length; i++) {
+        var key = KEYS[i];
+        var el = ELEMENTS[key];
+        var btn = elGroup.querySelector('[data-el="' + key + '"]');
+        if (!btn) { continue; }
+        btn.setAttribute('aria-pressed', key === state.active ? 'true' : 'false');
+        var stt = stateOf(el, state.temps[key]);
+        btn.querySelector('.el-state').textContent = stt.charAt(0).toUpperCase() + stt.slice(1);
+        var flag = btn.querySelector('.el-flag');
+        var n = Object.keys(state.seen[key]).length;
+        flag.textContent = n >= 2 ? '✓' : '';
+        flag.setAttribute('aria-label', n >= 2 ? 'seen changing state' : '');
+      }
+
+      // observed states for every element
+      for (var j = 0; j < KEYS.length; j++) {
+        var k2 = KEYS[j];
+        state.seen[k2][stateOf(ELEMENTS[k2], state.temps[k2])] = true;
+      }
+
+      // ladder
+      for (var m = 0; m < KEYS.length; m++) {
+        var k3 = KEYS[m];
+        var e2 = ELEMENTS[k3];
+        var track = ladder.querySelector('.lad-track[data-row="' + k3 + '"]');
+        var pts = ladder.querySelector('.lad-name[data-pts="' + k3 + '"] .lad-pts');
+        if (!track || !pts) { continue; }
+        track.querySelector('.lad-band').style.left = pct(e2.mp) + '%';
+        track.querySelector('.lad-band').style.width = Math.max(pct(e2.bp) - pct(e2.mp), 0.6) + '%';
+        track.querySelector('.lad-mp').style.left = pct(e2.mp) + '%';
+        track.querySelector('.lad-bp').style.left = pct(e2.bp) + '%';
+        track.querySelector('.lad-now').style.left = pct(state.temps[k3]) + '%';
+        pts.textContent = fmtT(e2.mp) + '° · ' + fmtT(e2.bp) + '°';
+      }
+
+      // progress
+      var done = 0;
+      for (var n2 = 0; n2 < KEYS.length; n2++) {
+        if (Object.keys(state.seen[KEYS[n2]]).length >= 2) { done++; }
+      }
+      progressFill.style.width = (done / KEYS.length * 100) + '%';
+      progressBar.setAttribute('aria-valuenow', String(done));
+      goalCount.textContent = done + ' of 3 elements seen changing state';
+
+      if (done >= KEYS.length && !state.completed) {
+        state.completed = true;
+        goalMsg.textContent = 'Done — you have seen all three elements change state.';
+        try { window.statesOfMatterReportCompletion(); } catch (e) { /* non-fatal */ }
+      } else if (done >= KEYS.length) {
+        goalMsg.textContent = 'Done — you have seen all three elements change state.';
+      }
+
+      // announce
+      if (announce) {
+        liveRegion.textContent = active.name + '. ' + st.charAt(0).toUpperCase() + st.slice(1) + '. ' + fmtT(T) + ' degrees Celsius.';
+      }
+    }
+
+    /* ---------------- build UI ---------------- */
+
+    function buildElementButtons() {
+      for (var i = 0; i < KEYS.length; i++) {
+        var key = KEYS[i];
+        var el = ELEMENTS[key];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'el-btn';
+        btn.setAttribute('data-el', key);
+        btn.setAttribute('aria-pressed', key === state.active ? 'true' : 'false');
+        btn.innerHTML =
+          '<span class="el-top">' +
+            '<span class="el-dot" style="background:' + el.dot + '"></span>' +
+            '<span class="el-name">' + el.name + '</span>' +
+          '</span>' +
+          '<span class="el-state-row">' +
+            '<span class="el-state"></span>' +
+            '<span class="el-flag"></span>' +
+          '</span>';
+        elGroup.appendChild(btn);
+      }
+    }
+
+    function buildLadder() {
+      for (var i = 0; i < KEYS.length; i++) {
+        var key = KEYS[i];
+        var el = ELEMENTS[key];
+        var row = document.createElement('div');
+        row.className = 'lad-name';
+        row.setAttribute('data-pts', key);
+        row.innerHTML =
+          '<span class="lad-el">' + el.name + '</span>' +
+          '<span class="lad-pts"></span>';
+
+        var track = document.createElement('div');
+        track.className = 'lad-track';
+        track.setAttribute('data-row', key);
+        track.innerHTML =
+          '<span class="lad-band"></span>' +
+          '<span class="lad-marker lad-mp" title="' + el.name + ' melts at ' + fmtT(el.mp) + ' degrees Celsius"></span>' +
+          '<span class="lad-marker lad-bp" title="' + el.name + ' boils at ' + fmtT(el.bp) + ' degrees Celsius"></span>' +
+          '<span class="lad-now"></span>';
+
+        ladder.appendChild(row);
+        ladder.appendChild(track);
+      }
+
+      var spacer = document.createElement('div');
+      ladder.appendChild(spacer);
+      var axis = document.createElement('div');
+      axis.className = 'lad-axis';
+      var ticks = [-270, 0, 200, 400];
+      for (var t = 0; t < ticks.length; t++) {
+        var s = document.createElement('span');
+        s.className = 'lad-tick';
+        s.style.left = pct(ticks[t]) + '%';
+        s.textContent = String(ticks[t]);
+        axis.appendChild(s);
+      }
+      ladder.appendChild(axis);
+    }
+
+    function buildFacts() {
+      for (var i = 0; i < KEYS.length; i++) {
+        var key = KEYS[i];
+        var el = ELEMENTS[key];
+        var list = document.createElement('ul');
+        list.className = 'facts-list';
+        list.setAttribute('data-facts', key);
+        list.hidden = key !== state.active;
+        for (var f = 0; f < el.facts.length; f++) {
+          var li = document.createElement('li');
+          li.textContent = el.facts[f];
+          list.appendChild(li);
+        }
+        factsList.parentNode.appendChild(list);
+      }
+    }
+
+    function showFacts(key) {
+      var lists = factsList.parentNode.querySelectorAll('[data-facts]');
+      for (var i = 0; i < lists.length; i++) {
+        lists[i].hidden = lists[i].getAttribute('data-facts') !== key;
+      }
+      factsTitle.textContent = ELEMENTS[key].name;
+    }
+
+    /* ---------------- sizing ---------------- */
+
+    var CW = 560;
+    var CH = 320;
+
+    function resize() {
+      if (!canvas) { return; }
+      var w = canvas.clientWidth || (canvas.getBoundingClientRect ? canvas.getBoundingClientRect().width : 0) || 560;
+      w = Math.max(300, Math.round(w));
+      var h = Math.max(200, Math.round(canvas.clientHeight || CH));
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      if (ctx && ctx.setTransform) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      CW = w;
+      CH = h;
+      for (var i = 0; i < KEYS.length; i++) {
+        var sys = systems[KEYS[i]];
+        sys.W = w;
+        sys.H = h;
+        layout(sys, w, h);
+      }
+    }
+
+    /* ---------------- interaction ---------------- */
+
+    function setTemp(v, announce) {
+      state.temps[state.active] = clamp(Math.round(v), MIN_T, MAX_T);
+      render(announce !== false);
+    }
+
+    function selectElement(key) {
+      if (!ELEMENTS[key]) { return; }
+      state.active = key;
+      showFacts(key);
+      render(true);
+    }
+
+    // event delegation on the container (preferred pattern)
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== root) {
+        if (t.classList && t.classList.contains('el-btn')) {
+          selectElement(t.getAttribute('data-el'));
+          return;
+        }
+        t = t.parentNode;
+      }
+    });
+
+    chipMelt.addEventListener('click', function () { setTemp(ELEMENTS[state.active].mp, true); });
+    chipBoil.addEventListener('click', function () { setTemp(ELEMENTS[state.active].bp, true); });
+    chipRoom.addEventListener('click', function () { setTemp(20, true); });
+
+    tempSlider.addEventListener('input', function () { setTemp(parseFloat(tempSlider.value), false); });
+    tempSlider.addEventListener('change', function () { setTemp(parseFloat(tempSlider.value), true); });
+
+    // press-and-hold repeat on Heat / Cool (pointer driven; keyboard falls back to click)
+    var suppressClick = false;
+    function holdRepeat(btn, delta) {
+      var timer = null;
+      var delay = null;
+      function start() {
+        setTemp(state.temps[state.active] + delta, false);
+        if (delay) { clearTimeout(delay); }
+        delay = setTimeout(function () {
+          timer = setInterval(function () { setTemp(state.temps[state.active] + delta, false); }, 70);
+        }, 380);
+      }
+      function stop() {
+        if (delay) { clearTimeout(delay); delay = null; }
+        if (timer) { clearInterval(timer); timer = null; }
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 350);
+      }
+      btn.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) { return; }
+        suppressClick = true;
+        start();
+      });
+      btn.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        suppressClick = true;
+        start();
+      }, { passive: false });
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel', 'blur'].forEach(function (ev) {
+        btn.addEventListener(ev, stop);
+      });
+      btn.addEventListener('click', function () {
+        if (suppressClick) { suppressClick = false; return; }
+        setTemp(state.temps[state.active] + delta, true);
+      });
+    }
+    holdRepeat(btnHeat, STEP);
+    holdRepeat(btnCool, -STEP);
+
+    /* ---------------- animation loop ---------------- */
+
+    var last = 0;
+    function frame(ts) {
+      drawSystem(systems[state.active], state.temps[state.active], ts);
+      window.requestAnimationFrame(frame);
+    }
+
+    /* ---------------- boot ---------------- */
+
+    buildElementButtons();
+    buildLadder();
+    buildFacts();
+    resize();
+    showFacts(state.active);
+    render(false);
+
+    if (typeof window.ResizeObserver === 'function') {
+      var ro = new window.ResizeObserver(function () { resize(); });
+      ro.observe(root);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(frame);
+    }
+  } catch (err) {
+    console.error('[states-of-matter]', err);
+  }
+})();
+</script>
+</body>
+</html>
